@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Appointments - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- FullCalendar -->
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">My <span class="text-gradient">Appointments</span></h1>
+      <p class="text-xl text-gray-600">Manage your schedule and patient consultations</p>
+    </div>
+
+    <!-- Calendar View Toggle -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex gap-4">
+          <button id="todayBtn" class="btn-primary btn-sm">Today</button>
+          <button id="weekBtn" class="btn-outline btn-sm">This Week</button>
+          <button id="monthBtn" class="btn-outline btn-sm">This Month</button>
+        </div>
+        <div class="flex gap-4">
+          <button id="newAppointmentBtn" class="btn-primary">
+            <i class="fas fa-plus mr-2"></i>
+            New Appointment
+          </button>
+          <button id="viewCalendarBtn" class="btn-outline">
+            <i class="fas fa-calendar-alt mr-2"></i>
+            View Calendar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-8">
+      <!-- Appointments List -->
+      <div class="lg:col-span-3 space-y-8">
+        <!-- Today's Appointments -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-calendar-day mr-3 text-emerald-600"></i>
+              Today's Schedule
+            </h2>
+            <p class="text-gray-600">Your appointments for today</p>
+          </div>
+
+          <div id="todayAppointments" class="space-y-4">
+            <!-- Today's appointments will be populated here -->
+          </div>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-calendar-check mr-3 text-emerald-600"></i>
+              Upcoming Appointments
+            </h2>
+            <p class="text-gray-600">Future scheduled appointments</p>
+          </div>
+
+          <div id="upcomingAppointments" class="space-y-4">
+            <!-- Upcoming appointments will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Today's Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Today's Stats</h3>
+            <p class="text-gray-600 text-sm">Appointment overview</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Total</span>
+              <span class="font-bold text-gray-900" id="todayTotal">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Completed</span>
+              <span class="font-bold text-emerald-600" id="todayCompleted">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Pending</span>
+              <span class="font-bold text-orange-600" id="todayPending">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Cancelled</span>
+              <span class="font-bold text-red-600" id="todayCancelled">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Quick Actions</h3>
+            <p class="text-gray-600 text-sm">Manage schedule</p>
+          </div>
+          <div class="space-y-3">
+            <button id="blockTimeBtn" class="btn-outline w-full">
+              <i class="fas fa-ban mr-2"></i>
+              Block Time
+            </button>
+            <button id="availabilityBtn" class="btn-outline w-full">
+              <i class="fas fa-clock mr-2"></i>
+              Set Availability
+            </button>
+            <button id="exportScheduleBtn" class="btn-outline w-full">
+              <i class="fas fa-download mr-2"></i>
+              Export Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Cancellations -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.6s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Recent Activity</h3>
+            <p class="text-gray-600 text-sm">Schedule changes</p>
+          </div>
+          <div id="recentActivity" class="space-y-3">
+            <!-- Recent activity will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Details Modal -->
+  <div id="appointmentModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-xl font-bold text-gray-900">Appointment Details</h3>
+        <button id="closeAppointmentModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div id="appointmentDetails" class="p-6">
+        <!-- Appointment details will be populated here -->
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button id="confirmAppointmentBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-xl transition-all font-medium hidden">
+          <i class="fas fa-check-double mr-2"></i>
+          Confirm Appointment
+        </button>
+        <button id="cancelAppointmentBtn" class="btn-outline">
+          <i class="fas fa-times mr-2"></i>
+          Cancel Appointment
+        </button>
+        <button id="completeAppointmentBtn" class="btn-primary">
+          <i class="fas fa-check mr-2"></i>
+          Mark Complete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal -->
+  <div id="calendarModal"
+    class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-6xl w-full max-h-[95vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between p-8 border-b border-gray-100">
+        <div>
+          <h3 class="text-2xl font-black text-gray-900 mb-1">Appointment <span class="text-gradient">Calendar</span></h3>
+          <p class="text-gray-500 text-sm font-medium">Interactive view of your entire schedule</p>
+        </div>
+        <button id="closeCalendarModal"
+          class="w-12 h-12 bg-gray-50 hover:bg-red-50 hover:text-red-500 rounded-2xl flex items-center justify-center transition-all duration-300 group">
+          <i class="fas fa-times text-xl group-hover:rotate-90 transition-transform duration-300"></i>
+        </button>
+      </div>
+      <div class="p-8 overflow-y-auto">
+        <div id="calendar" class="calendar-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Loading...</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-slide-up {
+      animation: slide-up 0.3s ease-out;
+    }
+
+    .text-gradient {
+      background: linear-gradient(to right, #10b981, #14b8a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-modern {
+      transition: all 0.3s ease;
+    }
+
+    .card-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* FullCalendar Professional Styling */
+    .fc {
+      --fc-border-color: #f1f5f9;
+      --fc-button-bg-color: #3b82f6;
+      --fc-button-border-color: #3b82f6;
+      --fc-button-hover-bg-color: #2563eb;
+      --fc-button-hover-border-color: #2563eb;
+      --fc-button-active-bg-color: #1d4ed8;
+      --fc-button-active-border-color: #1d4ed8;
+      --fc-event-bg-color: #3b82f6;
+      --fc-event-border-color: #3b82f6;
+      --fc-today-bg-color: rgba(59, 130, 246, 0.05);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .fc .fc-toolbar-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .fc .fc-button {
+      border-radius: 0.75rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      padding: 0.6rem 1rem;
+    }
+
+    .fc .fc-col-header-cell {
+      padding: 1rem 0;
+      background: #f8fafc;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .fc-event {
+      border-radius: 0.5rem;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      border: none !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fc-event:hover {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .fc-event.status-pending { background-color: #f59e0b !important; }
+    .fc-event.status-confirmed { background-color: #10b981 !important; }
+    .fc-event.status-completed { background-color: #6366f1 !important; }
+    .fc-event.status-cancelled { background-color: #ef4444 !important; opacity: 0.7; }
+  </style>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-appointments.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skin Care Tips - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Skin Care <span class="text-gradient">Tips</span></h1>
+      <p class="text-xl text-gray-600">Expert advice for healthy, glowing skin</p>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <input type="text" id="searchTips" class="form-input-modern w-full" placeholder="Search skin care tips...">
+        </div>
+        <div class="flex gap-4">
+          <select id="categoryFilter" class="form-input-modern">
+            <option value="">All Categories</option>
+            <option value="daily-routine">Daily Routine</option>
+            <option value="products">Products</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="seasonal">Seasonal Care</option>
+            <option value="conditions">Skin Conditions</option>
+          </select>
+          <button id="searchBtn" class="btn-primary">
+            <i class="fas fa-search mr-2"></i>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Tips Content -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Daily Routine Tips -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-sun mr-3 text-blue-600"></i>
+              Daily Skin Care Routine
+            </h2>
+            <p class="text-gray-600">Essential steps for healthy skin every day</p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="tip-card p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-white font-bold text-lg">1</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 mb-2">Gentle Cleansing</h3>
+                  <p class="text-gray-700 mb-3">Use a mild, pH-balanced cleanser twice daily. Avoid harsh scrubs that
+                    can damage your skin barrier.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Morning</span>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Evening</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tip-card p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-white font-bold text-lg">2</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 mb-2">Moisturize Regularly</h3>
+                  <p class="text-gray-700 mb-3">Apply moisturizer while skin is still damp to lock in hydration. Choose
+                    products suitable for your skin type.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Hydration</span>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Barrier Protection</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tip-card p-6 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl border border-emerald-200">
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-white font-bold text-lg">3</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 mb-2">Sun Protection</h3>
+                  <p class="text-gray-700 mb-3">Apply broad-spectrum SPF 30+ sunscreen daily, even on cloudy days.
+                    Reapply every 2 hours when outdoors.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">SPF 30+</span>
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">Daily Use</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Recommendations -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-pills mr-3 text-blue-600"></i>
+              Recommended Products
+            </h2>
+            <p class="text-gray-600">Expert-recommended skin care products</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div
+              class="product-card p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-blue-300 transition-colors duration-200">
+              <div class="flex items-center space-x-4 mb-4">
+                <div
+                  class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                  <i class="fas fa-tint text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900">Gentle Cleanser</h3>
+                  <p class="text-gray-600 text-sm">For all skin types</p>
+                </div>
+              </div>
+              <p class="text-gray-700 text-sm mb-4">A mild, fragrance-free cleanser that removes dirt and makeup without
+                stripping your skin.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-blue-600 font-semibold">$15-25</span>
+                <button class="btn-outline btn-sm">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Find
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="product-card p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-blue-300 transition-colors duration-200">
+              <div class="flex items-center space-x-4 mb-4">
+                <div
+                  class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center">
+                  <i class="fas fa-leaf text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900">Hydrating Moisturizer</h3>
+                  <p class="text-gray-600 text-sm">For dry skin</p>
+                </div>
+              </div>
+              <p class="text-gray-700 text-sm mb-4">Rich, nourishing moisturizer with hyaluronic acid for deep
+                hydration.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-blue-600 font-semibold">$20-35</span>
+                <button class="btn-outline btn-sm">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Find
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal Care -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-calendar-alt mr-3 text-blue-600"></i>
+              Seasonal Skin Care
+            </h2>
+            <p class="text-gray-600">Adjust your routine based on the season</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div
+              class="season-card p-6 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-xl border border-orange-200">
+              <div class="flex items-center space-x-3 mb-4">
+                <i class="fas fa-sun text-orange-500 text-2xl"></i>
+                <h3 class="text-lg font-bold text-gray-900">Summer Care</h3>
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-orange-500 mr-2"></i>
+                  Use lighter moisturizers
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-orange-500 mr-2"></i>
+                  Increase SPF protection
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-orange-500 mr-2"></i>
+                  Stay hydrated
+                </li>
+              </ul>
+            </div>
+
+            <div class="season-card p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+              <div class="flex items-center space-x-3 mb-4">
+                <i class="fas fa-snowflake text-blue-500 text-2xl"></i>
+                <h3 class="text-lg font-bold text-gray-900">Winter Care</h3>
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-2"></i>
+                  Use richer moisturizers
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-2"></i>
+                  Protect from wind
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-2"></i>
+                  Use humidifiers indoors
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Quick Tips -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Quick Tips</h3>
+            <p class="text-gray-600 text-sm">Essential reminders</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+              <p class="text-gray-700 text-sm">Always patch test new products</p>
+            </div>
+            <div class="flex items-start space-x-3">
+              <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+              <p class="text-gray-700 text-sm">Don't forget your neck and décolletage</p>
+            </div>
+            <div class="flex items-start space-x-3">
+              <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+              <p class="text-gray-700 text-sm">Be gentle when applying products</p>
+            </div>
+            <div class="flex items-start space-x-3">
+              <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+              <p class="text-gray-700 text-sm">Consistency is key for results</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skin Type Quiz -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.6s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Skin Type Quiz</h3>
+            <p class="text-gray-600 text-sm">Find your perfect routine</p>
+          </div>
+          <button class="btn-primary w-full">
+            <i class="fas fa-question-circle mr-2"></i>
+            Take Quiz
+          </button>
+        </div>
+
+        <!-- Expert Advice -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.7s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Expert Advice</h3>
+            <p class="text-gray-600 text-sm">Get personalized recommendations</p>
+          </div>
+          <div class="space-y-4">
+            <button class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-video mr-3"></i>
+              Video Consultation
+            </button>
+            <button class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-comments mr-3"></i>
+              Chat with Expert
+            </button>
+            <button class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-calendar mr-3"></i>
+              Book Appointment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/skin-care-tips.js"></script>
+</body>
+
+</html>

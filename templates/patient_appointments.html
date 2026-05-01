@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Appointments - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 mb-2">My Appointments</h1>
+          <p class="text-xl text-gray-600">Schedule and manage your healthcare appointments</p>
+        </div>
+        <button id="bookAppointmentBtn" class="btn-primary">
+          <i class="fas fa-plus mr-2"></i>
+          Book New Appointment
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="filter-tab-container">
+        <button class="filter-tab active" data-filter="all">
+          <i class="fas fa-list"></i>All
+        </button>
+        <button class="filter-tab" data-filter="upcoming">
+          <i class="fas fa-clock"></i>Upcoming
+        </button>
+        <button class="filter-tab" data-filter="completed">
+          <i class="fas fa-check-circle"></i>Completed
+        </button>
+        <button class="filter-tab" data-filter="cancelled">
+          <i class="fas fa-times-circle"></i>Cancelled
+        </button>
+      </div>
+    </div>
+
+    <!-- Appointments List -->
+    <div class="space-y-6 animate-slide-up" style="animation-delay: 0.2s;">
+      <!-- Upcoming Appointments -->
+      <div id="upcomingSection" class="card-modern p-8">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            <i class="fas fa-calendar-alt mr-3 text-blue-600"></i>
+            Upcoming Appointments
+          </h2>
+          <p class="text-gray-600">Your scheduled appointments</p>
+        </div>
+
+        <div id="upcomingAppointments" class="space-y-4">
+          <!-- Appointment items will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Recent Appointments -->
+      <div id="recentSection" class="card-modern p-8">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            <i class="fas fa-history mr-3 text-gray-600"></i>
+            Recent Appointments
+          </h2>
+          <p class="text-gray-600">Your appointment history</p>
+        </div>
+
+        <div id="recentAppointments" class="space-y-4">
+          <!-- Appointment items will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Appointment Modal -->
+  <div id="bookAppointmentModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-2xl font-bold text-gray-900">Book New Appointment</h3>
+        <button id="closeBookModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]">
+        <form id="appointmentForm" class="space-y-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              <i class="fas fa-user-md mr-2 text-blue-600"></i>Select Doctor
+            </label>
+            <select id="doctorSelect" class="form-input-modern w-full" required>
+              <option value="">Choose a doctor</option>
+              <!-- Doctor options will be loaded here -->
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-calendar mr-2 text-blue-600"></i>Date
+              </label>
+              <input type="date" id="appointmentDate" class="form-input-modern w-full" min="" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-clock mr-2 text-blue-600"></i>Time
+              </label>
+              <select id="appointmentTime" class="form-input-modern w-full" required>
+                <option value="">Select time</option>
+                <option value="09:00">9:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="17:00">5:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              <i class="fas fa-comment mr-2 text-blue-600"></i>Reason for Visit
+            </label>
+            <textarea id="appointmentReason" class="form-input-modern w-full h-24"
+              placeholder="Describe your symptoms or reason for the appointment"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              <i class="fas fa-phone mr-2 text-blue-600"></i>Preferred Contact Method
+            </label>
+            <select id="contactMethod" class="form-input-modern w-full">
+              <option value="email">Email</option>
+              <option value="phone">Phone</option>
+              <option value="sms">SMS</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button id="cancelAppointment" class="btn-outline">Cancel</button>
+        <button id="confirmAppointment" class="btn-primary">
+          <i class="fas fa-calendar-plus mr-2"></i>
+          Book Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Details Modal -->
+  <div id="appointmentDetailsModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-2xl font-bold text-gray-900">Appointment Details</h3>
+        <button id="closeDetailsModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]">
+        <div id="appointmentDetails" class="space-y-6">
+          <!-- Appointment details will be loaded here -->
+        </div>
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button id="cancelAppointmentBtn" class="btn-outline text-red-600 border-red-300 hover:bg-red-50">
+          <i class="fas fa-times mr-2"></i>
+          Cancel Appointment
+        </button>
+        <button id="rescheduleAppointmentBtn" class="btn-secondary">
+          <i class="fas fa-calendar-alt mr-2"></i>
+          Reschedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Loading...</p>
+    </div>
+  </div>
+
+  <style>
+    /* Modern Filter Tabs */
+    .filter-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+      position: relative;
+      color: #6b7280;
+      min-height: 44px;
+      white-space: nowrap;
+      line-height: 1.5;
+    }
+
+    .filter-tab:hover:not(.active) {
+      background: linear-gradient(to right, #eff6ff, #eef2ff);
+    }
+
+    .filter-tab-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .filter-tab::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .filter-tab.active {
+      @apply bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-xl;
+      color: black;
+    }
+
+    .filter-tab.active::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .filter-tab i {
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .filter-tab:hover:not(.active) i {
+      transform: scale(1.1);
+      color: #2563eb;
+    }
+
+    .filter-tab.active i {
+      transform: scale(1.15);
+      color: white;
+    }
+
+    /* Badge Styling */
+    .filter-tab .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      border-radius: 9999px;
+      background-color: #e5e7eb;
+      color: #6b7280;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .filter-tab.active .badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-tab:hover:not(.active) .badge {
+      background-color: #dbeafe;
+      color: #2563eb;
+      transform: scale(1.1);
+    }
+
+    .filter-tab.active:hover .badge {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .filter-tab .badge.pulse {
+      animation: badgePulse 0.5s ease-out;
+    }
+
+    @keyframes badgePulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.25);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Smooth Fade Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Appointment Items */
+    .appointment-item {
+      @apply p-6 bg-white rounded-2xl border-2 border-gray-200 hover:border-blue-400 hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:scale-[1.02];
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .appointment-status {
+      @apply inline-flex items-center px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .appointment-status.scheduled {
+      @apply bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800;
+    }
+
+    .appointment-status.confirmed {
+      @apply bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-800;
+    }
+
+    .appointment-status.completed {
+      @apply bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800;
+    }
+
+    .appointment-status.cancelled {
+      @apply bg-gradient-to-r from-red-100 to-red-200 text-red-800;
+    }
+
+    /* Smooth Tab Transition */
+    .filter-tab-container {
+      position: relative;
+    }
+
+    .filter-tab-underline {
+      position: absolute;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      border-radius: 3px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+  </style>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script>
+    // Set minimum date to today when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('appointmentDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+      }
+    });
+  </script>
+  <script src="/static/patient-appointments.js"></script>
+</body>
+
+</html>

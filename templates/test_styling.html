@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Style Test - DermaAI</title>
+    <link rel="stylesheet" href="/static/tailwind-modern.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/override-styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+              'display': ['Poppins', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s ease-out',
+              'slide-up': 'slideUp 0.6s ease-out',
+              'scale-in': 'scaleIn 0.4s ease-out',
+              'bounce-in': 'bounceIn 0.6s ease-out',
+              'float': 'float 3s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold text-gradient mb-8 text-center">Style Test Page</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Button Tests -->
+        <div class="card-modern p-6">
+          <h2 class="text-2xl font-semibold mb-4">Button Styles</h2>
+          <div class="space-y-4">
+            <button class="btn-primary w-full">Primary Button</button>
+            <button class="btn-secondary w-full">Secondary Button</button>
+            <button class="btn-outline w-full">Outline Button</button>
+            <button class="btn-ghost w-full">Ghost Button</button>
+          </div>
+        </div>
+
+        <!-- Card Tests -->
+        <div class="card-modern p-6">
+          <h2 class="text-2xl font-semibold mb-4">Card Styles</h2>
+          <div class="space-y-4">
+            <div class="card-modern p-4">
+              <h3 class="font-semibold">Modern Card</h3>
+              <p class="text-gray-600">This is a modern card with glass effect.</p>
+            </div>
+            <div class="card-glass p-4">
+              <h3 class="font-semibold text-white">Glass Card</h3>
+              <p class="text-white/80">This is a glass card with backdrop blur.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Tests -->
+        <div class="card-modern p-6">
+          <h2 class="text-2xl font-semibold mb-4">Form Styles</h2>
+          <div class="space-y-4">
+            <input type="text" placeholder="Modern Input" class="form-input-modern">
+            <input type="email" placeholder="Email Input" class="form-input-modern">
+            <textarea placeholder="Message" class="form-input-modern h-20 resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animation Tests -->
+      <div class="card-modern p-6 mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Animation Tests</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="card-modern p-4 text-center animate-fade-in">
+            <i class="fas fa-star text-2xl text-yellow-500 mb-2"></i>
+            <p>Fade In</p>
+          </div>
+          <div class="card-modern p-4 text-center animate-slide-up">
+            <i class="fas fa-arrow-up text-2xl text-blue-500 mb-2"></i>
+            <p>Slide Up</p>
+          </div>
+          <div class="card-modern p-4 text-center animate-scale-in">
+            <i class="fas fa-expand text-2xl text-green-500 mb-2"></i>
+            <p>Scale In</p>
+          </div>
+          <div class="card-modern p-4 text-center animate-bounce-in">
+            <i class="fas fa-bounce text-2xl text-purple-500 mb-2"></i>
+            <p>Bounce In</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography Tests -->
+      <div class="card-modern p-6">
+        <h2 class="text-2xl font-semibold mb-4">Typography Tests</h2>
+        <div class="space-y-4">
+          <h1 class="text-4xl text-gradient">Heading 1 with Gradient</h1>
+          <h2 class="text-3xl text-gradient-secondary">Heading 2 with Secondary Gradient</h2>
+          <h3 class="text-2xl">Heading 3 Regular</h3>
+          <p class="text-lg">This is a paragraph with regular text styling.</p>
+          <p class="text-sm text-gray-600">This is small text with muted color.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

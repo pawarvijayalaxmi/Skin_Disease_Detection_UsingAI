@@ -1,0 +1,27 @@
+# Core ML/DL Dependencies
+tensorflow>=2.13.0
+numpy>=1.21.0
+pandas>=1.3.0
+scikit-learn>=1.0.0
+
+# Image Processing
+opencv-python>=4.5.0
+Pillow>=8.3.0
+
+# Visualization
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# Web Framework (for Flask app)
+flask>=3.0.0
+werkzeug>=3.0.0
+
+# Firebase Integration
+firebase-admin>=6.0.0
+pyrebase4>=4.6.0
+
+# Utilities
+requests>=2.25.0
+
+# Optional but recommended for GPU support
+# tensorflow-gpu>=2.13.0  # Uncomment if you have CUDA-capable GPU

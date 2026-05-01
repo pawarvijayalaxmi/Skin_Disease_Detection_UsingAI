@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Dashboard - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Dashboard Styles */
+    .dashboard-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dashboard-card:hover {
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .stat-card-modern {
+      background: white;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card-modern:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .stat-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #1e293b, #475569);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .analysis-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .analysis-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
+      transform: translateX(4px);
+    }
+
+    .analysis-image {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 0.75rem;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-pending {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+    }
+
+    .status-reviewed {
+      background: linear-gradient(135deg, #dcfce7, #86efac);
+      color: #166534;
+    }
+
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.5rem;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    }
+
+    .upload-zone:hover {
+      border-color: #3b82f6;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    }
+
+    .upload-zone.dragover {
+      border-color: #3b82f6;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    }
+
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s ease;
+      width: 100%;
+      text-align: left;
+    }
+
+    .quick-action-btn:hover {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: #3b82f6;
+      transform: translateX(4px);
+    }
+
+    .quick-action-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .section-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Loading Animation */
+    .loading-spinner-small {
+      width: 16px;
+      height: 16px;
+      border: 3px solid #f3f4f6;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    /* Mobile bottom nav padding */
+    .pb-mobile-nav {
+      padding-bottom: 5rem;
+    }
+
+    @media (min-width: 768px) {
+      .pb-mobile-nav {
+        padding-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 min-h-screen">
+  <!-- Subtle Background Pattern -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none opacity-40">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 right-0 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-72 h-72 bg-indigo-400/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-mobile-nav">
+
+    <!-- Welcome Header -->
+    <header class="mb-8 animate-fade-in-up">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-900">
+            Welcome back, <span id="welcomeName"
+              class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Patient</span>!
+          </h1>
+          <p class="text-gray-500 mt-2 text-lg">Track your skin health and get AI-powered insights</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="document.getElementById('file-input').click()"
+            class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-0.5">
+            <i class="fas fa-camera"></i>
+            <span>New Scan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="stat-card-modern animate-fade-in-up" style="animation-delay: 0.1s">
+        <div class="flex items-center gap-4">
+          <div class="stat-icon bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/30">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="totalAnalyses">0</div>
+            <div class="text-gray-500 text-sm font-medium">Total Scans</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card-modern animate-fade-in-up" style="animation-delay: 0.15s">
+        <div class="flex items-center gap-4">
+          <div
+            class="stat-icon bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="recentAnalyses">0</div>
+            <div class="text-gray-500 text-sm font-medium">This Month</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card-modern animate-fade-in-up" style="animation-delay: 0.2s">
+        <div class="flex items-center gap-4">
+          <div
+            class="stat-icon bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/30">
+            <i class="fas fa-hourglass-half"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="pendingResults">0</div>
+            <div class="text-gray-500 text-sm font-medium">Pending</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card-modern animate-fade-in-up" style="animation-delay: 0.25s">
+        <div class="flex items-center gap-4">
+          <div
+            class="stat-icon bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg shadow-purple-500/30">
+            <i class="fas fa-user-md"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="doctorConsultations">0</div>
+            <div class="text-gray-500 text-sm font-medium">Consultations</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid Layout -->
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- Left Column: AI Analysis + Recent -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- AI Skin Analysis Card -->
+        <div class="dashboard-card p-6 animate-fade-in-up" style="animation-delay: 0.3s">
+          <div class="section-header">
+            <div class="section-title">
+              <div class="section-icon bg-gradient-to-br from-blue-500 to-indigo-600 text-white">
+                <i class="fas fa-microscope"></i>
+              </div>
+              <span>AI Skin Analysis</span>
+            </div>
+            <span class="text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+              <i class="fas fa-bolt mr-1"></i>Instant Results
+            </span>
+          </div>
+
+          <!-- Upload Zone -->
+          <div id="dropzone" class="upload-zone" tabindex="0">
+            <input id="file-input" type="file" accept="image/*" hidden />
+            <div class="flex flex-col items-center">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl flex items-center justify-center mb-4">
+                <i class="fas fa-cloud-upload-alt text-blue-500 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Upload Skin Image</h3>
+              <p class="text-gray-500 mb-3">Drag & drop or <button id="browse" type="button"
+                  class="text-blue-600 font-semibold hover:underline">browse files</button></p>
+              <div class="flex items-center gap-2 text-xs text-gray-400">
+                <span class="px-2 py-1 bg-gray-100 rounded">JPG</span>
+                <span class="px-2 py-1 bg-gray-100 rounded">PNG</span>
+                <span class="px-2 py-1 bg-gray-100 rounded">Max 5MB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Preview -->
+          <div id="preview" class="hidden mt-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl">
+              <img id="preview-img" alt="preview" class="w-full h-64 object-cover" />
+              <button id="removeImage"
+                class="absolute top-3 right-3 w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 shadow-lg transition-all">
+                <i class="fas fa-times"></i>
+              </button>
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check text-white"></i>
+                  </div>
+                  <div class="text-white">
+                    <p class="font-semibold">Image Ready</p>
+                    <p class="text-sm opacity-80">Click analyze to start</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analyzing Animation -->
+          <div id="analyzingAnimation" class="hidden mt-6">
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
+              <div class="flex items-center justify-center mb-4">
+                <div class="relative">
+                  <div class="absolute inset-0 bg-blue-500/20 rounded-full animate-ping"></div>
+                  <div
+                    class="relative w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-brain text-white text-2xl animate-pulse"></i>
+                  </div>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-center text-gray-800 mb-1">Analyzing...</h3>
+              <p class="text-center text-gray-500 text-sm">AI is processing your image</p>
+
+              <div class="mt-6 space-y-3">
+                <div class="flex items-center gap-3 bg-white rounded-lg p-3">
+                  <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check text-white text-xs"></i>
+                  </div>
+                  <span class="text-sm text-gray-700">Image uploaded</span>
+                </div>
+                <div id="step2" class="flex items-center gap-3 bg-white rounded-lg p-3">
+                  <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                    <div class="loading-spinner-small border-2 border-white"></div>
+                  </div>
+                  <span class="text-sm text-gray-700">Running AI analysis</span>
+                </div>
+                <div id="step3" class="flex items-center gap-3 bg-gray-50 rounded-lg p-3 opacity-50">
+                  <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <i class="fas fa-file-medical text-white text-xs"></i>
+                  </div>
+                  <span class="text-sm text-gray-500">Generating results</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Display -->
+          <div id="results" class="hidden mt-6"></div>
+
+          <!-- Analyze Button -->
+          <button
+            class="w-full mt-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            id="analyzeBtn" style="display: none;">
+            <i class="fas fa-brain"></i>
+            <span>Analyze with AI</span>
+          </button>
+        </div>
+
+        <!-- Recent Analyses -->
+        <div class="dashboard-card p-6 animate-fade-in-up" style="animation-delay: 0.35s">
+          <div class="section-header">
+            <div class="section-title">
+              <div class="section-icon bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+                <i class="fas fa-history"></i>
+              </div>
+              <span>Recent Analyses</span>
+            </div>
+            <a href="/patient/analyses"
+              class="text-sm text-blue-600 font-medium hover:text-blue-800 flex items-center gap-1 transition-colors">
+              View All <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+
+          <div id="analysesList" class="space-y-3">
+            <!-- Placeholder for empty state -->
+            <div class="text-center py-10">
+              <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-microscope text-gray-400 text-xl"></i>
+              </div>
+              <p class="text-gray-500 font-medium mb-2">No analyses yet</p>
+              <p class="text-gray-400 text-sm mb-4">Upload your first image to get started</p>
+              <button onclick="document.getElementById('file-input').click()"
+                class="text-blue-600 font-medium text-sm hover:underline">
+                <i class="fas fa-plus mr-1"></i>Start Analysis
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Quick Actions + Tips -->
+      <div class="space-y-6">
+
+        <!-- Quick Actions -->
+        <div class="dashboard-card p-6 animate-fade-in-up" style="animation-delay: 0.4s">
+          <div class="section-header">
+            <div class="section-title">
+              <div class="section-icon bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <span>Quick Actions</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="window.location.href='/patient/appointments'" class="quick-action-btn">
+              <div class="quick-action-icon bg-blue-100 text-blue-600">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Book Appointment</p>
+                <p class="text-xs text-gray-500">Schedule consultation</p>
+              </div>
+            </button>
+
+            <button onclick="window.location.href='/patient/doctors'" class="quick-action-btn">
+              <div class="quick-action-icon bg-indigo-100 text-indigo-600">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Find Doctors</p>
+                <p class="text-xs text-gray-500">Browse specialists</p>
+              </div>
+            </button>
+
+            <button onclick="window.location.href='/patient/forum'" class="quick-action-btn">
+              <div class="quick-action-icon bg-purple-100 text-purple-600">
+                <i class="fas fa-comments"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Community</p>
+                <p class="text-xs text-gray-500">Join discussions</p>
+              </div>
+            </button>
+
+            <button onclick="window.location.href='/wellness-tips'" class="quick-action-btn">
+              <div class="quick-action-icon bg-pink-100 text-pink-600">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Wellness Tips</p>
+                <p class="text-xs text-gray-500">Health advice</p>
+              </div>
+            </button>
+
+            <button onclick="window.location.href='/patient/disease-dictionary'" class="quick-action-btn">
+              <div class="quick-action-icon bg-blue-100 text-blue-600">
+                <i class="fas fa-book-medical"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Disease Dictionary</p>
+                <p class="text-xs text-gray-500">A-Z Skin Conditions</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Health Tips -->
+        <div class="dashboard-card p-6 animate-fade-in-up" style="animation-delay: 0.45s">
+          <div class="section-header">
+            <div class="section-title">
+              <div class="section-icon bg-gradient-to-br from-amber-500 to-orange-500 text-white">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <span>Daily Tips</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-sun text-white text-sm"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Sun Protection</p>
+                <p class="text-xs text-gray-500">Apply SPF 30+ sunscreen daily</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-tint text-white text-sm"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Stay Hydrated</p>
+                <p class="text-xs text-gray-500">Drink 8 glasses of water</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-leaf text-white text-sm"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">Healthy Diet</p>
+                <p class="text-xs text-gray-500">Eat antioxidant-rich foods</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="/skin-care-tips" class="mt-4 block text-center text-sm text-blue-600 font-medium hover:underline">
+            View all tips <i class="fas fa-arrow-right text-xs ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Help Card -->
+        <div class="dashboard-card p-5 bg-gradient-to-br from-blue-600 to-indigo-700 text-white animate-fade-in-up"
+          style="animation-delay: 0.5s">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-headset text-xl"></i>
+            </div>
+            <div>
+              <h4 class="font-bold mb-1">Need Help?</h4>
+              <p class="text-sm text-blue-100 mb-3">Our support team is here 24/7</p>
+              <button onclick="window.location.href='/patient/forum'"
+                class="text-sm font-semibold bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
+                Get Support
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-backdrop hidden" id="analysisModal">
+    <div class="modal-content">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold text-gray-900">Analysis Results</h3>
+          <button
+            class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+            id="closeAnalysisModal">
+            <i class="fas fa-times text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <div id="analysisResults"></div>
+      </div>
+      <div class="p-6 border-t border-gray-200 flex justify-end gap-3">
+        <button class="btn-outline" onclick="patientDashboard.retryAnalysis()">
+          <i class="fas fa-redo mr-2"></i>Retry
+        </button>
+        <button class="btn-primary" onclick="patientDashboard.saveCurrentAnalysis(event)">
+          <i class="fas fa-save mr-2"></i>Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Processing...</p>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/imgbb-upload.js"></script>
+  <script src="/static/patient-dashboard.js"></script>
+</body>
+
+</html>

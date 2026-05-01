@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test</title>
+</head>
+<body>
+    <h1>Firebase Loading Test</h1>
+    <div id="status">Loading Firebase...</div>
+    <div id="auth-status">Authentication status: Not checked</div>
+    
+    <script src="/static/firebase-config.js"></script>
+    <script>
+        // Test Firebase loading
+        window.addEventListener('firebaseReady', () => {
+            document.getElementById('status').textContent = 'Firebase loaded successfully!';
+            document.getElementById('status').style.color = 'green';
+            
+            // Test authentication
+            if (window.firebaseAuth && window.firebaseAuthMethods) {
+                document.getElementById('auth-status').textContent = 'Authentication ready!';
+                document.getElementById('auth-status').style.color = 'green';
+                
+                // Test auth state listener
+                window.firebaseAuthMethods.onAuthStateChanged(window.firebaseAuth, (user) => {
+                    if (user) {
+                        console.log('User is signed in:', user.email);
+                    } else {
+                        console.log('User is signed out');
+                    }
+                });
+            } else {
+                document.getElementById('auth-status').textContent = 'Authentication not ready';
+                document.getElementById('auth-status').style.color = 'red';
+            }
+        });
+        
+        // Timeout to check if Firebase fails to load
+        setTimeout(() => {
+            if (document.getElementById('status').textContent === 'Loading Firebase...') {
+                document.getElementById('status').textContent = 'Firebase failed to load';
+                document.getElementById('status').style.color = 'red';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Dashboard - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Welcome Section -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Welcome back, Dr. <span id="welcomeName"
+          class="text-gradient">Doctor</span>!</h1>
+      <p class="text-xl text-gray-600">Manage your practice and provide expert care to patients</p>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="stat-card animate-slide-up">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-users text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="totalPatients">0</div>
+          <div class="text-gray-600 font-medium">Total Patients</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.1s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-calendar-day text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="todayAnalyses">0</div>
+          <div class="text-gray-600 font-medium">Today's Analyses</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-clock text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="pendingReviews">0</div>
+          <div class="text-gray-600 font-medium">Pending Reviews</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.3s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-calendar-check text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="upcomingAppointments">0</div>
+          <div class="text-gray-600 font-medium">Upcoming Appointments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Main Content Area -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Recent Analyses -->
+        <div class="card-modern p-8 animate-slide-up">
+          <div class="mb-6">
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-microscope mr-3 text-emerald-600"></i>
+                Recent Skin Analyses
+              </h2>
+              <button class="btn-outline btn-sm" onclick="window.location.href='/doctor/analyses'">
+                View All
+                <i class="fas fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="analyses-list space-y-4" id="analysesList">
+            <div class="text-center py-12">
+              <div
+                class="w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <i class="fas fa-microscope text-gray-400 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">No analyses to review</h3>
+              <p class="text-gray-600">Patient analyses will appear here for your review</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient Management -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="mb-6">
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-user-friends mr-3 text-emerald-600"></i>
+                Patient Management
+              </h2>
+              <button class="btn-secondary btn-sm" onclick="window.location.href='/doctor/patients'">
+                <i class="fas fa-plus mr-2"></i>
+                Add Patient
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <div class="relative">
+              <input type="text" id="patientSearch" class="form-input-modern pl-12"
+                placeholder="Search patients by name or email...">
+              <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+          </div>
+
+          <div class="patients-list space-y-4" id="patientsList">
+            <div class="text-center py-12">
+              <div
+                class="w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <i class="fas fa-users text-gray-400 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">No patients found</h3>
+              <p class="text-gray-600">Patients will appear here when they register</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Quick Actions Removed -->
+
+        <!-- Today's Schedule -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Today's Schedule</h3>
+            <p class="text-gray-600 text-sm">Your appointments for today</p>
+          </div>
+          <div class="space-y-3" id="todaySchedule">
+            <div class="text-center py-8">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-calendar text-gray-400 text-xl"></i>
+              </div>
+              <p class="text-gray-600">No appointments scheduled for today</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">AI Insights</h3>
+            <p class="text-gray-600 text-sm">Performance metrics</p>
+          </div>
+          <div class="space-y-6">
+            <div class="flex items-start space-x-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-chart-line text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900 text-sm">Analysis Accuracy</h4>
+                <p class="text-gray-600 text-xs">78% accuracy rate this month</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-users text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900 text-sm">Patient Satisfaction</h4>
+                <p class="text-gray-600 text-xs">4.8/5 average rating</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-clock text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900 text-sm">Response Time</h4>
+                <p class="text-gray-600 text-xs">2.3 hours average</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Emergency Contacts</h3>
+            <p class="text-gray-600 text-sm">Quick access to emergency services</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-3 bg-red-50 rounded-xl">
+              <span class="text-sm font-medium text-gray-900">Emergency Line</span>
+              <a href="tel:911" class="text-sm text-red-600 font-bold">911</a>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-xl">
+              <span class="text-sm font-medium text-gray-900">Poison Control</span>
+              <a href="tel:1-800-222-1222" class="text-sm text-blue-600 font-bold">1-800-222-1222</a>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-emerald-50 rounded-xl">
+              <span class="text-sm font-medium text-gray-900">Support</span>
+              <a href="tel:+91 7028956085" class="text-sm text-emerald-600 font-bold">+91 7028956085</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analysis Review Modal -->
+  <div id="analysisModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-2xl font-bold text-gray-900">Analysis Review</h3>
+        <button id="closeAnalysisModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]">
+        <div class="analysis-preview" id="analysisPreview">
+          <!-- Analysis content will be loaded here -->
+        </div>
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button class="btn-outline" onclick="doctorDashboard.closeModal('analysisModal')">Close</button>
+        <button class="btn-secondary" onclick="doctorDashboard.requestRevision()">
+          <i class="fas fa-edit mr-2"></i>
+          Request Revision
+        </button>
+        <button class="btn-primary" onclick="doctorDashboard.approveAnalysis()">
+          <i class="fas fa-check mr-2"></i>
+          Approve Analysis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Details Modal -->
+  <div id="patientModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-2xl font-bold text-gray-900">Patient Details</h3>
+        <button id="closePatientModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]">
+        <div class="patient-details" id="patientDetails">
+          <!-- Patient details will be loaded here -->
+        </div>
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button class="btn-outline" onclick="doctorDashboard.closeModal('patientModal')">Close</button>
+        <button class="btn-primary" onclick="doctorDashboard.scheduleAppointment()">
+          <i class="fas fa-calendar-plus mr-2"></i>
+          Schedule Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Loading...</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-slide-up {
+      animation: slide-up 0.3s ease-out;
+    }
+
+    .analyses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .analyses-list.space-y-4>*+* {
+      margin-top: 1rem;
+    }
+
+    .patients-list.space-y-4>*+* {
+      margin-top: 1rem;
+    }
+
+    .analysis-item {
+      animation: fadeIn 0.3s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .analysis-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .patient-item {
+      animation: fadeIn 0.3s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .patient-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient {
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-outline,
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost {
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-modern {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .card-modern:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-dashboard.js"></script>
+</body>
+
+</html>

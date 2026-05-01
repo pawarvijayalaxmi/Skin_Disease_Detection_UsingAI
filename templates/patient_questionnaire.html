@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Health Questionnaire - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up text-center">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Health <span class="text-gradient">Questionnaire</span></h1>
+      <p class="text-xl text-gray-600">Answer questions about your symptoms and health to help with diagnosis</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-semibold text-gray-700">Progress</span>
+        <span class="text-sm font-semibold text-blue-600" id="progressText">0%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-3">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-3 rounded-full transition-all duration-300"
+          id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Questionnaire Form -->
+    <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+      <form id="questionnaireForm">
+        <!-- Section 1: Basic Information -->
+        <div class="question-section mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center mr-4">
+              <span class="text-white font-bold">1</span>
+            </div>
+            Basic Information
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">How long have you been experiencing these
+                symptoms? *</label>
+              <select name="symptomDuration" class="form-input-modern w-full" required>
+                <option value="">Select duration</option>
+                <option value="less-than-week">Less than a week</option>
+                <option value="1-2-weeks">1-2 weeks</option>
+                <option value="2-4-weeks">2-4 weeks</option>
+                <option value="1-3-months">1-3 months</option>
+                <option value="more-than-3-months">More than 3 months</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Where is the affected area located?
+                *</label>
+              <select name="affectedArea" class="form-input-modern w-full" required>
+                <option value="">Select area</option>
+                <option value="face">Face</option>
+                <option value="neck">Neck</option>
+                <option value="chest">Chest</option>
+                <option value="back">Back</option>
+                <option value="arms">Arms</option>
+                <option value="legs">Legs</option>
+                <option value="hands">Hands</option>
+                <option value="feet">Feet</option>
+                <option value="multiple">Multiple areas</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Have you experienced similar symptoms
+                before? *</label>
+              <div class="flex space-x-4">
+                <label class="flex items-center">
+                  <input type="radio" name="previousSymptoms" value="yes" class="mr-2" required>
+                  <span>Yes</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="previousSymptoms" value="no" class="mr-2" required>
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Symptoms -->
+        <div class="question-section mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-4">
+              <span class="text-white font-bold">2</span>
+            </div>
+            Symptoms
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-3">What symptoms are you experiencing? (Select
+                all that apply) *</label>
+              <div class="grid md:grid-cols-2 gap-3">
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="itching" class="mr-3">
+                  <span>Itching</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="pain" class="mr-3">
+                  <span>Pain or discomfort</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="redness" class="mr-3">
+                  <span>Redness</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="swelling" class="mr-3">
+                  <span>Swelling</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="dryness" class="mr-3">
+                  <span>Dryness or flaking</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="discoloration" class="mr-3">
+                  <span>Discoloration</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="bumps" class="mr-3">
+                  <span>Bumps or lesions</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="symptoms" value="bleeding" class="mr-3">
+                  <span>Bleeding</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">How would you describe the severity?
+                *</label>
+              <select name="severity" class="form-input-modern w-full" required>
+                <option value="">Select severity</option>
+                <option value="mild">Mild - Noticeable but not bothersome</option>
+                <option value="moderate">Moderate - Bothersome but manageable</option>
+                <option value="severe">Severe - Significantly impacts daily life</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Does it worsen at certain times? (Select all
+                that apply)</label>
+              <div class="grid md:grid-cols-2 gap-3">
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="morning" class="mr-3">
+                  <span>In the morning</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="evening" class="mr-3">
+                  <span>In the evening</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="after-shower" class="mr-3">
+                  <span>After showering</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="sun-exposure" class="mr-3">
+                  <span>After sun exposure</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="stress" class="mr-3">
+                  <span>During stress</span>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 cursor-pointer">
+                  <input type="checkbox" name="worseningFactors" value="none" class="mr-3">
+                  <span>No specific pattern</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Medical History -->
+        <div class="question-section mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-xl flex items-center justify-center mr-4">
+              <span class="text-white font-bold">3</span>
+            </div>
+            Medical History
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Do you have any known skin conditions?
+                *</label>
+              <div class="flex space-x-4 mb-3">
+                <label class="flex items-center">
+                  <input type="radio" name="skinConditions" value="yes" class="mr-2" required>
+                  <span>Yes</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="skinConditions" value="no" class="mr-2" required>
+                  <span>No</span>
+                </label>
+              </div>
+              <textarea name="skinConditionsDetails" class="form-input-modern w-full h-24 resize-none"
+                placeholder="If yes, please specify..." style="display: none;"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Are you currently taking any medications?
+                *</label>
+              <div class="flex space-x-4 mb-3">
+                <label class="flex items-center">
+                  <input type="radio" name="medications" value="yes" class="mr-2" required>
+                  <span>Yes</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="medications" value="no" class="mr-2" required>
+                  <span>No</span>
+                </label>
+              </div>
+              <textarea name="medicationsDetails" class="form-input-modern w-full h-24 resize-none"
+                placeholder="If yes, please list medications..." style="display: none;"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Do you have any allergies? *</label>
+              <div class="flex space-x-4 mb-3">
+                <label class="flex items-center">
+                  <input type="radio" name="allergies" value="yes" class="mr-2" required>
+                  <span>Yes</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="allergies" value="no" class="mr-2" required>
+                  <span>No</span>
+                </label>
+              </div>
+              <textarea name="allergiesDetails" class="form-input-modern w-full h-24 resize-none"
+                placeholder="If yes, please specify..." style="display: none;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Lifestyle -->
+        <div class="question-section mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-orange-600 to-red-600 rounded-xl flex items-center justify-center mr-4">
+              <span class="text-white font-bold">4</span>
+            </div>
+            Lifestyle Factors
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">How often do you use sunscreen? *</label>
+              <select name="sunscreen" class="form-input-modern w-full" required>
+                <option value="">Select frequency</option>
+                <option value="daily">Daily</option>
+                <option value="often">Often (3-5 times per week)</option>
+                <option value="sometimes">Sometimes (1-2 times per week)</option>
+                <option value="rarely">Rarely</option>
+                <option value="never">Never</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Do you smoke? *</label>
+              <div class="flex space-x-4">
+                <label class="flex items-center">
+                  <input type="radio" name="smoking" value="yes" class="mr-2" required>
+                  <span>Yes</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="smoking" value="no" class="mr-2" required>
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">How would you describe your stress level?
+                *</label>
+              <select name="stressLevel" class="form-input-modern w-full" required>
+                <option value="">Select level</option>
+                <option value="low">Low</option>
+                <option value="moderate">Moderate</option>
+                <option value="high">High</option>
+                <option value="very-high">Very High</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="question-section mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center mr-4">
+              <span class="text-white font-bold">5</span>
+            </div>
+            Additional Information
+          </h2>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Any additional information you'd like to
+              share?</label>
+            <textarea name="additionalNotes" class="form-input-modern w-full h-32 resize-none"
+              placeholder="Please provide any other relevant information..."></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end space-x-4">
+          <button type="button" class="btn-outline" onclick="patientQuestionnaire.resetForm()">
+            <i class="fas fa-redo mr-2"></i>
+            Reset
+          </button>
+          <button type="submit" class="btn-primary text-lg px-8 py-3">
+            <i class="fas fa-paper-plane mr-2"></i>
+            Submit Questionnaire
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal-backdrop hidden" id="resultsModal">
+      <div class="modal-content max-w-3xl">
+        <div class="p-6 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <h3 class="text-2xl font-bold text-gray-900">Questionnaire Results</h3>
+            <button
+              class="modal-close w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-300"
+              onclick="patientQuestionnaire.closeModal('resultsModal')">
+              <i class="fas fa-times text-gray-600"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-6">
+          <div id="resultsContent">
+            <!-- Results will be displayed here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-questionnaire.js"></script>
+</body>
+
+</html>

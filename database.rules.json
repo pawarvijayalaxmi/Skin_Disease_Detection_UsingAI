@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    "users": {
+      ".indexOn": ["role"]
+    },
+    "appointments": {
+      ".indexOn": ["patientId", "doctorId", "status"]
+    }
+  }
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">My Profile</h1>
+      <p class="text-xl text-gray-600">Manage your personal information and preferences</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Profile Information -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Personal Information -->
+        <div class="card-modern p-8 animate-slide-up">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-user mr-3 text-blue-600"></i>
+              Personal Information
+            </h2>
+            <p class="text-gray-600">Update your basic profile details</p>
+          </div>
+
+          <form id="personalInfoForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-user mr-2 text-blue-600"></i>First Name
+                </label>
+                <input type="text" id="firstName" class="form-input-modern w-full" placeholder="Enter your first name"
+                  required>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-user mr-2 text-blue-600"></i>Last Name
+                </label>
+                <input type="text" id="lastName" class="form-input-modern w-full" placeholder="Enter your last name"
+                  required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-envelope mr-2 text-blue-600"></i>Email Address
+              </label>
+              <input type="email" id="email" class="form-input-modern w-full" placeholder="Enter your email address"
+                required>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-calendar mr-2 text-blue-600"></i>Date of Birth
+                </label>
+                <input type="date" id="dateOfBirth" class="form-input-modern w-full" required>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-venus-mars mr-2 text-blue-600"></i>Gender
+                </label>
+                <select id="gender" class="form-input-modern w-full" required>
+                  <option value="">Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not-to-say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-phone mr-2 text-blue-600"></i>Phone Number
+              </label>
+              <input type="tel" id="phoneNumber" class="form-input-modern w-full" placeholder="Enter your phone number">
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Medical Information -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-heartbeat mr-3 text-blue-600"></i>
+              Medical Information
+            </h2>
+            <p class="text-gray-600">Keep your medical history up to date</p>
+          </div>
+
+          <form id="medicalInfoForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-list mr-2 text-blue-600"></i>Medical Conditions
+              </label>
+              <textarea id="medicalConditions" class="form-input-modern w-full h-24"
+                placeholder="List any current medical conditions, allergies, or ongoing treatments"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-pills mr-2 text-blue-600"></i>Current Medications
+              </label>
+              <textarea id="currentMedications" class="form-input-modern w-full h-24"
+                placeholder="List any medications you are currently taking"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-history mr-2 text-blue-600"></i>Medical History
+              </label>
+              <textarea id="medicalHistory" class="form-input-modern w-full h-24"
+                placeholder="Describe any relevant medical history or previous treatments"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-user-friends mr-3 text-blue-600"></i>
+              Emergency Contact
+            </h2>
+            <p class="text-gray-600">Emergency contact information</p>
+          </div>
+
+          <form id="emergencyContactForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-user mr-2 text-blue-600"></i>Contact Name
+                </label>
+                <input type="text" id="emergencyContactName" class="form-input-modern w-full"
+                  placeholder="Enter emergency contact name">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-phone mr-2 text-blue-600"></i>Contact Phone
+                </label>
+                <input type="tel" id="emergencyContactPhone" class="form-input-modern w-full"
+                  placeholder="Enter emergency contact phone">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-link mr-2 text-blue-600"></i>Relationship
+              </label>
+              <select id="emergencyContactRelationship" class="form-input-modern w-full">
+                <option value="">Select relationship</option>
+                <option value="spouse">Spouse</option>
+                <option value="parent">Parent</option>
+                <option value="sibling">Sibling</option>
+                <option value="child">Child</option>
+                <option value="friend">Friend</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Profile Picture -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="text-center">
+            <div
+              class="w-32 h-32 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <span id="profileAvatar" class="text-white font-bold text-4xl">P</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2" id="profileName">Patient Name</h3>
+            <p class="text-gray-600" id="profileEmail">patient@example.com</p>
+            <button id="changePhotoBtn" class="btn-outline btn-sm mt-4">
+              <i class="fas fa-camera mr-2"></i>
+              Change Photo
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Account Settings</h3>
+            <p class="text-gray-600 text-sm">Manage your account preferences</p>
+          </div>
+          <div class="space-y-4">
+            <button id="changePasswordBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-lock mr-3"></i>
+              Change Password
+            </button>
+            <button id="notificationSettingsBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-bell mr-3"></i>
+              Notification Settings
+            </button>
+            <button id="privacySettingsBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-shield-alt mr-3"></i>
+              Privacy Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Health Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Health Stats</h3>
+            <p class="text-gray-600 text-sm">Your health journey</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Total Analyses</span>
+              <span class="font-bold text-gray-900" id="totalAnalyses">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Appointments</span>
+              <span class="font-bold text-gray-900" id="totalAppointments">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Member Since</span>
+              <span class="font-bold text-gray-900" id="memberSince">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="changePasswordModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-xl font-bold text-gray-900">Change Password</h3>
+        <button id="closePasswordModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <form id="changePasswordForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Current Password</label>
+            <input type="password" id="currentPassword" class="form-input-modern w-full" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">New Password</label>
+            <input type="password" id="newPassword" class="form-input-modern w-full" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm New Password</label>
+            <input type="password" id="confirmPassword" class="form-input-modern w-full" required>
+          </div>
+        </form>
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button id="cancelPasswordChange" class="btn-outline">Cancel</button>
+        <button id="savePasswordChange" class="btn-primary">
+          <i class="fas fa-save mr-2"></i>
+          Save Password
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Saving changes...</p>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-profile.js"></script>
+</body>
+
+</html>

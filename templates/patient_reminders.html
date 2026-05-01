@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reminders & Notifications - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 mb-2">Reminders & <span class="text-gradient">Notifications</span>
+          </h1>
+          <p class="text-xl text-gray-600">Stay on top of your health appointments and important updates</p>
+        </div>
+        <button id="newReminderBtn" class="btn-primary text-lg px-6 py-3">
+          <i class="fas fa-plus mr-2"></i>
+          Create Reminder
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Reminders List -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Upcoming Reminders -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">
+              <i class="fas fa-calendar-alt text-blue-600 mr-3"></i>
+              Upcoming Reminders
+            </h2>
+            <select id="filterReminders" class="form-input-modern">
+              <option value="all">All Reminders</option>
+              <option value="appointments">Appointments</option>
+              <option value="checkups">Checkups</option>
+              <option value="medication">Medication</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div id="remindersList" class="space-y-4">
+            <!-- Reminders will be loaded here -->
+            <div class="text-center py-12">
+              <div
+                class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <i class="fas fa-spinner fa-spin text-white text-3xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Loading reminders...</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Reminders -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">
+            <i class="fas fa-history text-gray-600 mr-3"></i>
+            Past Reminders
+          </h2>
+          <div id="pastRemindersList" class="space-y-4">
+            <!-- Past reminders will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Quick Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Quick Stats</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl">
+              <div>
+                <div class="text-2xl font-bold text-blue-600" id="upcomingCount">0</div>
+                <div class="text-sm text-gray-600">Upcoming</div>
+              </div>
+              <i class="fas fa-calendar-check text-blue-500 text-2xl"></i>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl">
+              <div>
+                <div class="text-2xl font-bold text-emerald-600" id="completedCount">0</div>
+                <div class="text-sm text-gray-600">Completed</div>
+              </div>
+              <i class="fas fa-check-circle text-emerald-500 text-2xl"></i>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-xl">
+              <div>
+                <div class="text-2xl font-bold text-orange-600" id="overdueCount">0</div>
+                <div class="text-sm text-gray-600">Overdue</div>
+              </div>
+              <i class="fas fa-exclamation-triangle text-orange-500 text-2xl"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Notification Settings</h3>
+          <div class="space-y-4">
+            <label
+              class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+              <div>
+                <div class="font-semibold text-gray-900">Email Notifications</div>
+                <div class="text-sm text-gray-600">Receive reminders via email</div>
+              </div>
+              <input type="checkbox" id="emailNotifications" class="toggle-switch" checked>
+            </label>
+            <label
+              class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+              <div>
+                <div class="font-semibold text-gray-900">Browser Notifications</div>
+                <div class="text-sm text-gray-600">Get browser notifications</div>
+              </div>
+              <input type="checkbox" id="browserNotifications" class="toggle-switch">
+            </label>
+            <label
+              class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+              <div>
+                <div class="font-semibold text-gray-900">Daily Reminders</div>
+                <div class="text-sm text-gray-600">Daily summary of reminders</div>
+              </div>
+              <input type="checkbox" id="dailyReminders" class="toggle-switch" checked>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Reminder Modal -->
+  <div class="modal-backdrop hidden" id="newReminderModal">
+    <div class="modal-content max-w-2xl">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold text-gray-900">Create Reminder</h3>
+          <button
+            class="modal-close w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-300"
+            id="closeReminderModal">
+            <i class="fas fa-times text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <form id="reminderForm" class="space-y-6">
+          <div>
+            <label for="reminderTitle" class="block text-sm font-semibold text-gray-700 mb-2">Title *</label>
+            <input type="text" id="reminderTitle" class="form-input-modern w-full" placeholder="e.g., Monthly Checkup"
+              required>
+          </div>
+
+          <div>
+            <label for="reminderType" class="block text-sm font-semibold text-gray-700 mb-2">Type *</label>
+            <select id="reminderType" class="form-input-modern w-full" required>
+              <option value="">Select type</option>
+              <option value="appointments">Appointment</option>
+              <option value="checkups">Monthly Checkup</option>
+              <option value="medication">Medication</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="reminderDate" class="block text-sm font-semibold text-gray-700 mb-2">Date *</label>
+              <input type="date" id="reminderDate" class="form-input-modern w-full" required>
+            </div>
+            <div>
+              <label for="reminderTime" class="block text-sm font-semibold text-gray-700 mb-2">Time *</label>
+              <input type="time" id="reminderTime" class="form-input-modern w-full" required>
+            </div>
+          </div>
+
+          <div>
+            <label for="reminderDescription" class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+            <textarea id="reminderDescription" class="form-input-modern w-full h-24 resize-none"
+              placeholder="Additional notes..."></textarea>
+          </div>
+
+          <div>
+            <label for="reminderRepeat" class="block text-sm font-semibold text-gray-700 mb-2">Repeat</label>
+            <select id="reminderRepeat" class="form-input-modern w-full">
+              <option value="none">Don't repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+        <button class="btn-outline" onclick="patientReminders.closeModal('newReminderModal')">Cancel</button>
+        <button class="btn-primary" onclick="patientReminders.submitReminder()">
+          <i class="fas fa-save mr-2"></i>
+          Create Reminder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-reminders.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Analyses - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 mb-2">My Skin Analyses</h1>
+          <p class="text-xl text-gray-600">View and manage your AI-powered skin analyses</p>
+        </div>
+        <a href="/patient/dashboard" class="btn-primary">
+          <i class="fas fa-plus mr-2"></i>
+          New Analysis
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="card-modern p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600 mb-1">Total Analyses</p>
+            <p class="text-3xl font-bold text-gray-900" id="totalAnalyses">0</p>
+          </div>
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-microscope text-white text-lg"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-modern p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600 mb-1">Pending Review</p>
+            <p class="text-3xl font-bold text-gray-900" id="pendingAnalyses">0</p>
+          </div>
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-clock text-white text-lg"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-modern p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600 mb-1">Reviewed</p>
+            <p class="text-3xl font-bold text-gray-900" id="reviewedAnalyses">0</p>
+          </div>
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-check-circle text-white text-lg"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-modern p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600 mb-1">This Month</p>
+            <p class="text-3xl font-bold text-gray-900" id="monthAnalyses">0</p>
+          </div>
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-calendar-alt text-white text-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="mb-8 animate-slide-up" style="animation-delay: 0.2s;">
+      <div class="filter-tab-container">
+        <button class="filter-tab active" data-filter="all">
+          <i class="fas fa-list"></i>All Analyses
+        </button>
+        <button class="filter-tab" data-filter="pending">
+          <i class="fas fa-clock"></i>Pending
+        </button>
+        <button class="filter-tab" data-filter="reviewed">
+          <i class="fas fa-check-circle"></i>Reviewed
+        </button>
+        <button class="filter-tab" data-filter="completed">
+          <i class="fas fa-check-double"></i>Completed
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="card-modern p-12 text-center">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600">Loading analyses...</p>
+    </div>
+
+    <!-- Analyses List -->
+    <div id="analysesList" class="space-y-6 animate-slide-up" style="animation-delay: 0.3s;">
+      <!-- Analyses will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Analysis Detail Modal -->
+  <div id="analysisModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200 sticky top-0 bg-white">
+        <h3 class="text-2xl font-bold text-gray-900">Analysis Details</h3>
+        <button id="closeAnalysisModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div id="analysisResults">
+          <!-- Analysis details will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .filter-tab-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: white;
+      padding: 0.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .filter-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: none;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-tab:hover {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .filter-tab.active {
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+    }
+
+    .filter-tab i {
+      font-size: 0.875rem;
+    }
+
+    .analysis-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .analysis-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-badge {
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-badge.pending {
+      background: linear-gradient(to right, #fef3c7, #fde68a);
+      color: #92400e;
+    }
+
+    .status-badge.reviewed {
+      background: linear-gradient(to right, #dcfce7, #86efac);
+      color: #166534;
+    }
+
+    .status-badge.completed {
+      background: linear-gradient(to right, #dbeafe, #93c5fd);
+      color: #1e40af;
+    }
+
+    .status-badge.reviewing {
+      background: linear-gradient(to right, #f3e8ff, #d8b4fe);
+      color: #6b21a8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .analysis-card {
+      animation: fadeIn 0.3s ease-out;
+    }
+  </style>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-analyses.js"></script>
+</body>
+
+</html>

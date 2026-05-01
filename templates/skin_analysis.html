@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skin Analysis - DermaAI</title>
+    <link rel="stylesheet" href="/static/tailwind-modern.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/override-styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+              'display': ['Poppins', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s ease-out',
+              'slide-up': 'slideUp 0.6s ease-out',
+              'scale-in': 'scaleIn 0.4s ease-out',
+              'bounce-in': 'bounceIn 0.6s ease-out',
+              'float': 'float 3s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-secondary">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="flex items-center justify-between">
+          <a href="/" class="navbar-brand">
+            <i class="fas fa-stethoscope"></i>
+            DermaAI
+          </a>
+          <div class="flex items-center gap-4">
+            <a href="/patient/dashboard" class="btn btn-ghost btn-sm">
+              <i class="fas fa-arrow-left"></i>
+              Back to Dashboard
+            </a>
+            <button id="logoutBtn" class="btn btn-ghost btn-sm">
+              <i class="fas fa-sign-out-alt"></i>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-8">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-4">AI-Powered Skin Analysis</h1>
+        <p class="text-xl text-secondary max-w-2xl mx-auto">
+          Upload a clear image of your skin for instant, accurate analysis using advanced machine learning technology
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-2 gap-8">
+          <!-- Upload Section -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="text-xl font-semibold">
+                <i class="fas fa-upload mr-2"></i>
+                Upload Image
+              </h2>
+              <p class="text-secondary">Get the best results with clear, well-lit photos</p>
+            </div>
+            
+            <div class="card-body">
+              <div id="dropzone" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary-blue transition-colors" tabindex="0">
+                <input id="file-input" type="file" accept="image/*" hidden />
+                <div class="dz-instructions">
+                  <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl"></i>
+                  </div>
+                  <div class="dz-text">
+                    <strong class="text-xl">Drop your image here</strong>
+                    <p class="text-secondary mt-3">or <button id="browse" type="button" class="text-primary-blue hover:underline font-medium">browse files</button></p>
+                    <p class="text-sm text-gray-400 mt-3">JPG, PNG, BMP, TIFF (Max 5MB)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="preview" class="hidden mt-6">
+                <div class="relative">
+                  <img id="preview-img" alt="preview" class="w-full h-80 object-cover rounded-lg" />
+                  <button id="removeImage" class="absolute top-3 right-3 w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-full mt-6" id="analyzeBtn" style="display: none;">
+                <i class="fas fa-brain"></i>
+                Analyze Image
+              </button>
+            </div>
+          </div>
+
+          <!-- Tips Section -->
+          <div class="space-y-6">
+            <!-- Photo Tips -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="text-lg font-semibold">
+                  <i class="fas fa-camera mr-2"></i>
+                  Photo Tips
+                </h3>
+              </div>
+              <div class="card-body">
+                <div class="space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i class="fas fa-sun text-blue-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Good Lighting</h4>
+                      <p class="text-xs text-secondary">Use natural light or bright indoor lighting</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i class="fas fa-expand-arrows-alt text-green-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Close-up View</h4>
+                      <p class="text-xs text-secondary">Focus on the specific area of concern</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i class="fas fa-hand-paper text-purple-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Steady Hands</h4>
+                      <p class="text-xs text-secondary">Keep the camera steady for clear images</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i class="fas fa-ban text-orange-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">No Filters</h4>
+                      <p class="text-xs text-secondary">Avoid filters or image enhancements</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analysis Process -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="text-lg font-semibold">
+                  <i class="fas fa-cogs mr-2"></i>
+                  Analysis Process
+                </h3>
+              </div>
+              <div class="card-body">
+                <div class="space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary-blue rounded-full flex items-center justify-center">
+                      <span class="text-white text-sm font-bold">1</span>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Image Processing</h4>
+                      <p class="text-xs text-secondary">AI analyzes image quality and features</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-secondary-green rounded-full flex items-center justify-center">
+                      <span class="text-white text-sm font-bold">2</span>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Pattern Recognition</h4>
+                      <p class="text-xs text-secondary">Machine learning identifies skin patterns</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center">
+                      <span class="text-white text-sm font-bold">3</span>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Disease Classification</h4>
+                      <p class="text-xs text-secondary">AI matches patterns to known conditions</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-accent-orange rounded-full flex items-center justify-center">
+                      <span class="text-white text-sm font-bold">4</span>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Results & Recommendations</h4>
+                      <p class="text-xs text-secondary">Get detailed analysis and next steps</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy Notice -->
+            <div class="card bg-blue-50 border-blue-200">
+              <div class="card-body">
+                <div class="flex items-start gap-3">
+                  <i class="fas fa-shield-alt text-blue-600 mt-1"></i>
+                  <div>
+                    <h4 class="font-medium text-sm text-blue-900">Privacy & Security</h4>
+                    <p class="text-xs text-blue-700 mt-1">
+                      Your images are processed securely and never shared. All data is encrypted and HIPAA-compliant.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="hidden mt-8">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="text-xl font-semibold">
+                <i class="fas fa-chart-line mr-2"></i>
+                Analysis Results
+              </h2>
+            </div>
+            <div class="card-body">
+              <div id="analysisResults">
+                <!-- Results will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div id="nextSteps" class="hidden mt-8">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="text-xl font-semibold">
+                <i class="fas fa-arrow-right mr-2"></i>
+                Next Steps
+              </h2>
+            </div>
+            <div class="card-body">
+              <div class="grid grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-primary-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-md text-white text-xl"></i>
+                  </div>
+                  <h3 class="font-semibold mb-2">Consult a Doctor</h3>
+                  <p class="text-sm text-secondary mb-4">Schedule a consultation with a certified dermatologist</p>
+                  <button class="btn btn-primary btn-sm" onclick="window.location.href='/patient/doctors'">
+                    Find Doctors
+                  </button>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-secondary-green rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-calendar-plus text-white text-xl"></i>
+                  </div>
+                  <h3 class="font-semibold mb-2">Book Appointment</h3>
+                  <p class="text-sm text-secondary mb-4">Schedule an in-person or virtual consultation</p>
+                  <button class="btn btn-secondary btn-sm" onclick="window.location.href='/patient/appointments'">
+                    Book Now
+                  </button>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-accent-purple rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-file-medical text-white text-xl"></i>
+                  </div>
+                  <h3 class="font-semibold mb-2">Save Report</h3>
+                  <p class="text-sm text-secondary mb-4">Download your analysis report for your records</p>
+                  <button class="btn btn-outline btn-sm" onclick="downloadReport()">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay hidden">
+      <div class="text-center">
+        <div class="loading mb-4"></div>
+        <h3 class="text-lg font-semibold mb-2">Analyzing Your Image</h3>
+        <p class="text-secondary">Our AI is processing your skin image. This may take a few moments...</p>
+      </div>
+    </div>
+
+    <!-- Custom Styles -->
+    <style>
+      .dz-instructions {
+        transition: all var(--transition-normal);
+      }
+      
+      #dropzone.dragover {
+        border-color: var(--primary-blue);
+        background-color: rgb(37 99 235 / 0.05);
+      }
+      
+      #dropzone.dragover .dz-instructions {
+        transform: scale(1.02);
+      }
+      
+      .space-y-6 > * + * {
+        margin-top: var(--space-lg);
+      }
+      
+      .space-y-4 > * + * {
+        margin-top: var(--space-md);
+      }
+      
+      .space-y-3 > * + * {
+        margin-top: var(--space-sm);
+      }
+    </style>
+
+    <script>
+      // Analysis functionality
+      let currentImage = null;
+      
+      // File upload handling
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('dropzone');
+      const browseBtn = document.getElementById('browse');
+      const preview = document.getElementById('preview');
+      const previewImg = document.getElementById('preview-img');
+      const removeImageBtn = document.getElementById('removeImage');
+      const analyzeBtn = document.getElementById('analyzeBtn');
+      const results = document.getElementById('results');
+      const nextSteps = document.getElementById('nextSteps');
+      const loading = document.getElementById('loading');
+
+      // Event listeners
+      fileInput.addEventListener('change', handleFileSelect);
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', handleDragOver);
+      dropzone.addEventListener('drop', handleDrop);
+      browseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      removeImageBtn.addEventListener('click', resetAnalysis);
+      analyzeBtn.addEventListener('click', analyzeImage);
+
+      function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (file) {
+          processFile(file);
+        }
+      }
+
+      function handleDragOver(event) {
+        event.preventDefault();
+        event.currentTarget.classList.add('dragover');
+      }
+
+      function handleDrop(event) {
+        event.preventDefault();
+        event.currentTarget.classList.remove('dragover');
+        
+        const files = event.dataTransfer.files;
+        if (files.length > 0) {
+          processFile(files[0]);
+        }
+      }
+
+      function processFile(file) {
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+          alert('Please select an image file.');
+          return;
+        }
+
+        // Validate file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          alert('File size must be less than 5MB.');
+          return;
+        }
+
+        currentImage = file;
+        showPreview(file);
+        showAnalyzeButton();
+      }
+
+      function showPreview(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewImg.src = e.target.result;
+          preview.classList.remove('hidden');
+          dropzone.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function showAnalyzeButton() {
+        analyzeBtn.style.display = 'block';
+      }
+
+      function resetAnalysis() {
+        preview.classList.add('hidden');
+        dropzone.style.display = 'block';
+        analyzeBtn.style.display = 'none';
+        results.classList.add('hidden');
+        nextSteps.classList.add('hidden');
+        fileInput.value = '';
+        currentImage = null;
+      }
+
+      async function analyzeImage() {
+        if (!currentImage) {
+          alert('Please select an image first.');
+          return;
+        }
+
+        analyzeBtn.disabled = true;
+        analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+        loading.classList.remove('hidden');
+
+        try {
+          const formData = new FormData();
+          formData.append('image', currentImage);
+
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (result.ok) {
+            if (result.nonSkin) {
+              showNonSkinMessage();
+            } else {
+              showAnalysisResults(result);
+            }
+          } else {
+            alert('Analysis failed: ' + result.error);
+          }
+        } catch (error) {
+          console.error('Analysis error:', error);
+          alert('An error occurred during analysis. Please try again.');
+        } finally {
+          analyzeBtn.disabled = false;
+          analyzeBtn.innerHTML = '<i class="fas fa-brain"></i> Analyze Image';
+          loading.classList.add('hidden');
+        }
+      }
+
+      function showNonSkinMessage() {
+        const analysisResults = document.getElementById('analysisResults');
+        analysisResults.innerHTML = `
+          <div class="alert alert-warning">
+            <h4 class="font-semibold mb-2">⚠️ Non-Skin Image Detected</h4>
+            <p>The selected image does not appear to contain skin. Please upload a clear image of the skin area you want to analyze.</p>
+          </div>
+        `;
+        results.classList.remove('hidden');
+      }
+
+      function showAnalysisResults(result) {
+        const analysisResults = document.getElementById('analysisResults');
+        
+        // Get the best result (highest confidence)
+        const bestResult = result.results.reduce((prev, current) => 
+          (prev.confidence > current.confidence) ? prev : current
+        );
+
+        analysisResults.innerHTML = `
+          <div class="grid grid-cols-2 gap-8">
+            <div>
+              <h3 class="text-lg font-semibold mb-4">Analysis Summary</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <span class="font-medium">Predicted Condition:</span>
+                  <span class="font-semibold text-primary-blue">${bestResult.predictedClass}</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <span class="font-medium">Confidence:</span>
+                  <span class="font-semibold text-secondary-green">${(bestResult.confidence * 100).toFixed(1)}%</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <span class="font-medium">Analysis Date:</span>
+                  <span class="font-semibold">${new Date().toLocaleDateString()}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-lg font-semibold mb-4">Detailed Results</h3>
+              <div class="space-y-3">
+                ${result.results.map(model => `
+                  <div class="p-3 border rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="font-medium">${model.model}</span>
+                      <span class="text-sm text-secondary">${(model.confidence * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="text-sm text-secondary">${model.predictedClass}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <h4 class="font-semibold text-blue-900 mb-2">Important Notice</h4>
+            <p class="text-sm text-blue-700">
+              This AI analysis is for educational purposes only and should not replace professional medical advice. 
+              Please consult with a qualified healthcare provider for proper diagnosis and treatment.
+            </p>
+          </div>
+        `;
+
+        results.classList.remove('hidden');
+        nextSteps.classList.remove('hidden');
+      }
+
+      function downloadReport() {
+        // Create a simple report
+        const reportData = {
+          analysisDate: new Date().toISOString(),
+          results: document.getElementById('analysisResults').innerText,
+          disclaimer: 'This report is for educational purposes only. Please consult a healthcare professional.'
+        };
+        
+        const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `skin-analysis-report-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    </script>
+
+    <script src="/static/firebase-config.js"></script>
+    <script src="/static/auth.js"></script>
+    <script src="/static/patient-auth.js"></script>
+    <script src="/static/imgbb-upload.js"></script>
+    <script src="/static/skin-analysis.js"></script>
+  </body>
+</html>

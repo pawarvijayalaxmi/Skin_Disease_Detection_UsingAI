@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community Forum - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'patient_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 mb-2">Community <span class="text-gradient">Forum</span></h1>
+          <p class="text-xl text-gray-600">Ask questions, share experiences, and connect with others</p>
+        </div>
+        <button id="newQuestionBtn" class="btn-primary text-lg px-6 py-3">
+          <i class="fas fa-plus mr-2"></i>
+          Ask a Question
+        </button>
+      </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <input type="text" id="searchForum" class="form-input-modern w-full"
+            placeholder="Search questions and discussions...">
+        </div>
+        <div class="flex gap-4">
+          <select id="categoryFilter" class="form-input-modern">
+            <option value="">All Categories</option>
+            <option value="general">General Questions</option>
+            <option value="symptoms">Symptoms</option>
+            <option value="treatment">Treatment</option>
+            <option value="prevention">Prevention</option>
+            <option value="skincare">Skin Care</option>
+          </select>
+          <button id="searchBtn" class="btn-primary">
+            <i class="fas fa-search mr-2"></i>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Questions List -->
+      <div class="lg:col-span-2 space-y-6">
+        <div id="questionsList" class="space-y-6">
+          <!-- Questions will be loaded here -->
+          <div class="text-center py-12 card-modern">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <i class="fas fa-spinner fa-spin text-white text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Loading questions...</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Popular Topics -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.2s;">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Popular Topics</h3>
+          <div class="space-y-3">
+            <div
+              class="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+              <span class="text-gray-700 font-medium">Acne Treatment</span>
+              <span class="text-blue-600 font-semibold">24</span>
+            </div>
+            <div
+              class="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+              <span class="text-gray-700 font-medium">Sun Protection</span>
+              <span class="text-purple-600 font-semibold">18</span>
+            </div>
+            <div
+              class="flex items-center justify-between p-3 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+              <span class="text-gray-700 font-medium">Dry Skin Care</span>
+              <span class="text-emerald-600 font-semibold">15</span>
+            </div>
+            <div
+              class="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+              <span class="text-gray-700 font-medium">Rash Concerns</span>
+              <span class="text-orange-600 font-semibold">12</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forum Guidelines -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Forum Guidelines</h3>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li class="flex items-start">
+              <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+              <span>Be respectful and kind to others</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+              <span>Share accurate information</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+              <span>Consult professionals for medical advice</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+              <span>Keep discussions relevant</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Question Modal -->
+  <div class="modal-backdrop hidden" id="newQuestionModal">
+    <div class="modal-content max-w-3xl">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold text-gray-900">Ask a Question</h3>
+          <button
+            class="modal-close w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-300"
+            id="closeQuestionModal">
+            <i class="fas fa-times text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <form id="questionForm" class="space-y-6">
+          <div>
+            <label for="questionTitle" class="block text-sm font-semibold text-gray-700 mb-2">Question Title *</label>
+            <input type="text" id="questionTitle" class="form-input-modern w-full"
+              placeholder="Enter a clear, descriptive title" required>
+          </div>
+
+          <div>
+            <label for="questionCategory" class="block text-sm font-semibold text-gray-700 mb-2">Category *</label>
+            <select id="questionCategory" class="form-input-modern w-full" required>
+              <option value="">Select a category</option>
+              <option value="general">General Questions</option>
+              <option value="symptoms">Symptoms</option>
+              <option value="treatment">Treatment</option>
+              <option value="prevention">Prevention</option>
+              <option value="skincare">Skin Care</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="questionContent" class="block text-sm font-semibold text-gray-700 mb-2">Question Details
+              *</label>
+            <textarea id="questionContent" class="form-input-modern w-full h-40 resize-none"
+              placeholder="Describe your question in detail..." required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+        <button class="btn-outline" onclick="patientForum.closeModal('newQuestionModal')">Cancel</button>
+        <button class="btn-primary" onclick="patientForum.submitQuestion()">
+          <i class="fas fa-paper-plane mr-2"></i>
+          Post Question
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Detail Modal -->
+  <div class="modal-backdrop hidden" id="questionDetailModal">
+    <div class="modal-content max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold text-gray-900" id="questionDetailTitle">Question Details</h3>
+          <button
+            class="modal-close w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-300"
+            id="closeQuestionDetailModal">
+            <i class="fas fa-times text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <div id="questionDetailContent">
+          <!-- Question details and replies will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-forum.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+[
+  {
+    "name": "Acne Vulgaris",
+    "letter": "A",
+    "description": "A common skin condition that occurs when hair follicles become plugged with oil and dead skin cells.",
+    "symptoms": ["Whiteheads", "Blackheads", "Small red, tender bumps", "Pimples", "Large, solid, painful lumps under the skin", "Painful, pus-filled lumps under the skin"],
+    "remedies": ["Benzoyl peroxide", "Salicylic acid", "Retinoids", "Antibiotics", "Isotretinoin"],
+    "precautions": ["Wash skin twice daily", "Don't pick or squeeze", "Use non-comedogenic products", "Avoid excessive sun exposure"]
+  },
+  {
+    "name": "Atopic Dermatitis (Eczema)",
+    "letter": "A",
+    "description": "A condition that makes your skin red and itchy. It's common in children but can occur at any age.",
+    "symptoms": ["Dry skin", "Itching, which may be severe, especially at night", "Red to brownish-gray patches", "Small, raised bumps which may leak fluid when scratched"],
+    "remedies": ["Moisturizers (emollients)", "Topical corticosteroids", "Calcineurin inhibitors", "Phototherapy"],
+    "precautions": ["Moisturize at least twice a day", "Identify and avoid triggers", "Short, warm baths", "Use gentle soaps"]
+  },
+  {
+    "name": "Alopecia Areata",
+    "letter": "A",
+    "description": "An autoimmune disorder that causes hair to fall out in small patches, which can be unnoticeable at first.",
+    "symptoms": ["Patchy hair loss", "Exclamation point hairs", "Nail pitting", "Widespread hair loss in some cases"],
+    "remedies": ["Corticosteroids", "Minoxidil", "Anthralin", "Immunotherapy"],
+    "precautions": ["Protect bald areas from the sun", "Use head covers to maintain warmth", "Manage stress"]
+  },
+  {
+    "name": "Actinic Keratosis",
+    "letter": "A",
+    "description": "A rough, scaly patch on the skin that develops from years of sun exposure. It is considered precancerous.",
+    "symptoms": ["Rough, dry or scaly patch of skin", "Flat to slightly raised patch", "Hard, wart-like surface", "Red, pink or brown color"],
+    "remedies": ["Cryotherapy", "Curettage", "Laser therapy", "Topical creams (Fluorouracil, Imiquimod)"],
+    "precautions": ["Limit sun exposure", "Use sunscreen daily", "Wear protective clothing", "Check skin regularly for changes"]
+  },
+  {
+    "name": "Basal Cell Carcinoma",
+    "letter": "B",
+    "description": "A type of skin cancer that begins in the basal cells. It's the most common form of skin cancer.",
+    "symptoms": ["A pearly or waxy bump", "A flat, flesh-colored or brown scar-like lesion", "A bleeding or scabbing sore that heals and returns"],
+    "remedies": ["Surgical excision", "Mohs surgery", "Curettage and electrodesiccation", "Radiation therapy"],
+    "precautions": ["Avoid midday sun", "Wear sunscreen year-round", "Check skin for new or changing growths"]
+  },
+  {
+    "name": "Bullous Pemphigoid",
+    "letter": "B",
+    "description": "A rare skin condition that causes large, fluid-filled blisters on areas of skin that flex.",
+    "symptoms": ["Large, firm, clear blisters", "Red or darker skin around blisters", "Itching", "Blisters in the mouth (rare)"],
+    "remedies": ["Corticosteroids (prednisone)", "Immunosuppressants", "Anti-inflammatories"],
+    "precautions": ["Avoid skin injury", "Maintain a healthy diet", "Protect skin from the sun"]
+  },
+  {
+    "name": "Contact Dermatitis",
+    "letter": "C",
+    "description": "A red, itchy rash caused by direct contact with a substance or an allergic reaction to it.",
+    "symptoms": ["Red rash", "Itching, which may be severe", "Dry, cracked, scaly skin", "Bumps and blisters, sometimes with oozing and crusting"],
+    "remedies": ["Avoid the irritant", "Steroid creams", "Oral medications (antihistamines)", "Cool compresses"],
+    "precautions": ["Wash skin immediately after contact", "Wear protective clothing", "Use fragrance-free products"]
+  },
+  {
+    "name": "Cellulitis",
+    "letter": "C",
+    "description": "A common, potentially serious bacterial skin infection that affects the deeper layers of the skin.",
+    "symptoms": ["Red area of skin that tends to expand", "Swelling", "Tenderness", "Pain", "Warmth", "Fever"],
+    "remedies": ["Antibiotics", "Pain relievers", "Elevation of the affected area"],
+    "precautions": ["Clean and cover any skin wounds", "Keep skin moisturized", "Treat fungal infections promptly"]
+  },
+  {
+    "name": "Dermatofibroma",
+    "letter": "D",
+    "description": "A common, benign (noncancerous) skin growth that often appears on the lower legs.",
+    "symptoms": ["Small, firm bump", "Can be red, brown, or purple", "Dimples when pinched", "Pain or itching (rare)"],
+    "remedies": ["No treatment usually needed", "Surgical removal (if desired)", "Cryotherapy"],
+    "precautions": ["Monitor for changes in size or color", "Avoid picking at the growth"]
+  },
+  {
+    "name": "Erysipelas",
+    "letter": "E",
+    "description": "A bacterial infection of the upper layer of the skin, characterized by a large, raised, red patch.",
+    "symptoms": ["Sharp, well-defined border", "Bright red, swollen skin", "Blisters", "Fever and chills"],
+    "remedies": ["Antibiotics (penicillin)", "Elevation", "Hydration"],
+    "precautions": ["Protect skin from cuts and animal bites", "Manage underlying skin conditions like athlete's foot"]
+  },
+  {
+    "name": "Folliculitis",
+    "letter": "F",
+    "description": "An inflammatory condition of the hair follicles, usually caused by a bacterial or fungal infection.",
+    "symptoms": ["Clusters of small red bumps or white-headed pimples", "Pus-filled blisters that break and crust over", "Itchy or burning skin"],
+    "remedies": ["Warm compresses", "Antibiotic creams", "Antifungal creams", "Laser hair removal"],
+    "precautions": ["Avoid tight clothing", "Shave with care", "Use clean hot tubs and pools"]
+  },
+  {
+    "name": "Granuloma Annulare",
+    "letter": "G",
+    "description": "A skin condition that most commonly consists of raised, reddish or skin-colored bumps that form ring patterns.",
+    "symptoms": ["Ring-shaped rashes", "Raised bumps", "Usually on hands and feet", "No itching or pain (usually)"],
+    "remedies": ["Corticosteroid creams", "Injected corticosteroids", "Cryotherapy", "Light therapy"],
+    "precautions": ["Protect skin from trauma", "Monitor the rash's progression"]
+  },
+  {
+    "name": "Herpes Simplex",
+    "letter": "H",
+    "description": "A viral infection caused by the herpes simplex virus (HSV), resulting in sores on the mouth or genitals.",
+    "symptoms": ["Small, fluid-filled blisters", "Tingling or burning before sores appear", "Fever and muscle aches during first outbreak"],
+    "remedies": ["Antiviral medications (Acyclovir, Valacyclovir)", "Topical creams", "Pain relievers"],
+    "precautions": ["Avoid kissing or sexual contact during outbreaks", "Wash hands frequently", "Manage stress and fatigue"]
+  },
+  {
+    "name": "Hidradenitis Suppurativa",
+    "letter": "H",
+    "description": "A chronic skin condition that causes painful lumps under the skin, usually in areas where skin rubs together.",
+    "symptoms": ["Painful red lumps", "Tunnels (tracts) under the skin", "Foul-smelling drainage", "Scars"],
+    "remedies": ["Antibiotics", "Biologics", "Surgery", "Lifestyle changes (weight loss, smoking cessation)"],
+    "precautions": ["Keep the area cool and dry", "Avoid tight clothing", "Use gentle soaps"]
+  },
+  {
+    "name": "Impetigo",
+    "letter": "I",
+    "description": "A highly contagious skin infection that mainly affects infants and children, appearing as red sores on the face.",
+    "symptoms": ["Red sores that rupture and develop honey-colored crusts", "Itching", "Fluid-filled blisters"],
+    "remedies": ["Antibiotic ointments (Mupirocin)", "Oral antibiotics", "Cleaning the area with soap and water"],
+    "precautions": ["Keep the infected area covered", "Wash hands and linens frequently", "Avoid sharing personal items"]
+  },
+  {
+    "name": "Ichthyosis Vulgaris",
+    "letter": "I",
+    "description": "An inherited skin disorder in which dead skin cells accumulate in thick, dry scales on your skin's surface.",
+    "symptoms": ["Dry, scaly skin", "Small, tile-like scales", "Deep, painful cracks", "Scales are white, gray, or brown"],
+    "remedies": ["Moisturizers and creams (lactic acid, urea)", "Oral retinoids"],
+    "precautions": ["Take fewer, shorter baths", "Apply moisturizer to damp skin", "Use a humidifier"]
+  },
+  {
+    "name": "Jock Itch (Tinea Cruris)",
+    "letter": "J",
+    "description": "A fungal infection that causes a red and itchy rash in warm and moist areas of the body.",
+    "symptoms": ["Red, itchy rash in the groin", "Ring-shaped rash", "Peeling or cracking skin"],
+    "remedies": ["Over-the-counter antifungal creams", "Prescription antifungals", "Keeping the area dry"],
+    "precautions": ["Keep the groin area clean and dry", "Change underwear daily", "Avoid sharing towels"]
+  },
+  {
+    "name": "Keratosis Pilaris",
+    "letter": "K",
+    "description": "A common, harmless skin condition that causes dry, rough patches and tiny bumps, often on the upper arms.",
+    "symptoms": ["Tiny, painless bumps ('chicken skin')", "Rough, dry skin", "Bumps are usually skin-colored, red, or white"],
+    "remedies": ["Moisturizing creams", "Exfoliants (alpha hydroxy acids)", "Topical retinoids"],
+    "precautions": ["Use warm instead of hot water", "Pat skin dry gently", "Avoid harsh soaps"]
+  },
+  {
+    "name": "Keloids",
+    "letter": "K",
+    "description": "An enlarged, raised scar that can be pink, red, skin-colored, or darker than the surrounding skin.",
+    "symptoms": ["Raised, thick, lumpy scar tissue", "Can be itchy or tender", "Grows larger than the original wound"],
+    "remedies": ["Corticosteroid injections", "Laser therapy", "Silicone sheets", "Surgical removal (may recur)"],
+    "precautions": ["Avoid unnecessary skin injuries", "Protect scars from the sun", "Treat skin conditions like acne promptly"]
+  },
+  {
+    "name": "Lichen Planus",
+    "letter": "L",
+    "description": "An inflammatory condition that can affect skin, hair, nails, and mucous membranes (like the mouth).",
+    "symptoms": ["Purplish, flat-topped bumps", "Itching", "Blisters that break to form scabs", "Lacy white patches in the mouth"],
+    "remedies": ["Corticosteroids", "Retinoids", "Antihistamines", "Light therapy"],
+    "precautions": ["Avoid stress", "Don't scratch the bumps", "Maintain good oral hygiene"]
+  },
+  {
+    "name": "Lupus (Systemic Lupus Erythematosus)",
+    "letter": "L",
+    "description": "An autoimmune disease that can affect many parts of the body, including the skin.",
+    "symptoms": ["Butterfly-shaped rash on the face", "Sensitivity to sunlight", "Skin lesions that worsen with sun exposure", "Joint pain"],
+    "remedies": ["Antimalarials (Hydroxychloroquine)", "Corticosteroids", "Immunosuppressants"],
+    "precautions": ["Protect skin from the sun", "Manage stress", "Get regular check-ups"]
+  },
+  {
+    "name": "Melanoma",
+    "letter": "M",
+    "description": "The most serious type of skin cancer, developing in the cells (melanocytes) that produce melanin.",
+    "symptoms": ["A change in an existing mole", "The development of a new, unusual-looking growth", "Mole with irregular borders or asymmetric shape"],
+    "remedies": ["Surgical removal", "Lymph node biopsy", "Immunotherapy", "Targeted therapy", "Radiation therapy"],
+    "precautions": ["Avoid UV exposure", "Use sunscreen daily", "Self-examine skin monthly using ABCDE rule", "Annual dermatologist visits"]
+  },
+  {
+    "name": "Melasma",
+    "letter": "M",
+    "description": "A common skin problem that causes brown to gray-brown patches, usually on the face.",
+    "symptoms": ["Dark, discolored patches on the face", "Symmetric patches on forehead, cheeks, or upper lip"],
+    "remedies": ["Sun protection", "Hydroquinone", "Tretinoin and corticosteroids", "Chemical peels", "Laser therapy"],
+    "precautions": ["Strict sun protection", "Wear wide-brimmed hats", "Avoid hormonal triggers if possible"]
+  },
+  {
+    "name": "Molluscum Contagiosum",
+    "letter": "M",
+    "description": "A viral skin infection that results in round, firm, painless bumps ranging in size from a pinhead to a pencil eraser.",
+    "symptoms": ["Small, shiny bumps with a dimple in the center", "Red and itchy bumps", "Occur in clusters"],
+    "remedies": ["Cryotherapy", "Curettage", "Topical creams (cantharidin)", "Wait for it to resolve on its own"],
+    "precautions": ["Avoid touching or scratching the bumps", "Don't share personal items", "Keep bumps covered"]
+  },
+  {
+    "name": "Neurodermatitis",
+    "letter": "N",
+    "description": "A skin condition that starts with an itch. The more you scratch, the itchier it becomes.",
+    "symptoms": ["Itchy patch of skin", "Leathery or scaly texture", "Raised, rough patch that is red or darker than the rest of the skin"],
+    "remedies": ["Anti-itch creams", "Corticosteroids", "Sedatives or antihistamines (for nighttime itching)"],
+    "precautions": ["Avoid scratching", "Apply cool compresses", "Keep fingernails short"]
+  },
+  {
+    "name": "Nummular Eczema",
+    "letter": "N",
+    "description": "A type of eczema that causes coin-shaped spots on the skin, often on the arms or legs.",
+    "symptoms": ["Coin-shaped patches", "Itching and burning", "Sores that may ooze or become crusty"],
+    "remedies": ["Moisturizers", "Topical corticosteroids", "Oral antibiotics (if infected)"],
+    "precautions": ["Avoid harsh soaps", "Use a humidifier", "Protect skin from cold and dry air"]
+  },
+  {
+    "name": "Onychomycosis (Nail Fungus)",
+    "letter": "O",
+    "description": "A common condition that begins as a white or yellow spot under the tip of your fingernail or toenail.",
+    "symptoms": ["Thickened nails", "Whitish to yellow-brown discoloration", "Brittle, crumbly or ragged nails", "Distorted shape"],
+    "remedies": ["Oral antifungal drugs", "Medicated nail lacquer", "Nail removal (for severe cases)"],
+    "precautions": ["Keep feet clean and dry", "Wear moisture-wicking socks", "Disinfect nail clippers"]
+  },
+  {
+    "name": "Psoriasis",
+    "letter": "P",
+    "description": "An immune system problem that causes skin cells to build up and form scales and itchy, dry patches.",
+    "symptoms": ["Red patches of skin covered with thick, silvery scales", "Dry, cracked skin that may bleed", "Itching, burning or soreness", "Thickened or ridged nails"],
+    "remedies": ["Topical treatments", "Light therapy (UVA/UVB)", "Systemic medications", "Biologics"],
+    "precautions": ["Keep skin moisturized", "Avoid skin injuries", "Manage stress", "Avoid triggers like smoking"]
+  },
+  {
+    "name": "Pityriasis Rosea",
+    "letter": "P",
+    "description": "A common skin condition that causes temporary patches of red, scaly, and itchy skin.",
+    "symptoms": ["Herald patch (a large, initial spot)", "Smaller red spots in a 'Christmas tree' pattern", "Mild itching"],
+    "remedies": ["Wait for it to resolve (usually 6-8 weeks)", "Antihistamines", "Corticosteroids", "Light therapy"],
+    "precautions": ["Take lukewarm baths", "Avoid harsh soaps", "Wear loose-fitting clothes"]
+  },
+  {
+    "name": "Rosacea",
+    "letter": "R",
+    "description": "A common skin condition that causes redness and visible blood vessels in your face.",
+    "symptoms": ["Facial redness", "Swollen red bumps (pimples)", "Eye problems (dry, irritated, swollen eyelids)", "Enlarged nose (rhinophyma)"],
+    "remedies": ["Topical medications", "Oral antibiotics", "Laser therapy", "Avoidance of triggers (spicy food, alcohol, sun)"],
+    "precautions": ["Use sun protection daily", "Be gentle with your skin", "Avoid overheating"]
+  },
+  {
+    "name": "Ringworm (Tinea Corporis)",
+    "letter": "R",
+    "description": "A contagious fungal infection caused by common mold-like parasites that live on the cells in the outer layer of your skin.",
+    "symptoms": ["Ring-shaped rash", "Itchy skin", "Red, scaly, cracked skin", "Expansion of the ring over time"],
+    "remedies": ["Over-the-counter antifungal creams", "Prescription strength antifungals", "Keeping the area clean and dry"],
+    "precautions": ["Avoid sharing personal items", "Keep skin dry", "Wash hands after touching pets"]
+  },
+  {
+    "name": "Scabies",
+    "letter": "S",
+    "description": "An itchy skin condition caused by a tiny burrowing mite called Sarcoptes scabiei.",
+    "symptoms": ["Intense itching, especially at night", "Thin, wavy burrow tracks on skin", "Small bumps or blisters in skin folds"],
+    "remedies": ["Permethrin cream", "Ivermectin (oral)", "Treating household members simultaneously"],
+    "precautions": ["Wash all clothing and bedding in hot water", "Keep personal items separate", "Avoid skin-to-skin contact"]
+  },
+  {
+    "name": "Shingles (Herpes Zoster)",
+    "letter": "S",
+    "description": "A viral infection that causes a painful rash. It's caused by the varicella-zoster virus — the same virus that causes chickenpox.",
+    "symptoms": ["Pain, burning, or tingling", "Sensitivity to touch", "Red rash that appears after pain", "Fluid-filled blisters"],
+    "remedies": ["Antiviral drugs", "Pain relievers", "Corticosteroids", "Numbing agents"],
+    "precautions": ["Get vaccinated", "Avoid contact with people who haven't had chickenpox", "Keep the rash covered"]
+  },
+  {
+    "name": "Seborrheic Dermatitis",
+    "letter": "S",
+    "description": "A common skin condition that mainly affects your scalp, causing scaly patches, red skin, and stubborn dandruff.",
+    "symptoms": ["Dandruff on scalp, hair, eyebrows, beard", "Patches of greasy skin covered with flaky white or yellow scales", "Red skin", "Itching"],
+    "remedies": ["Medicated shampoos", "Topical corticosteroids", "Antifungal creams or pills"],
+    "precautions": ["Wash hair regularly", "Manage stress", "Avoid styling products that build up"]
+  },
+  {
+    "name": "Squamous Cell Carcinoma",
+    "letter": "S",
+    "description": "The second most common form of skin cancer, characterized by abnormal, accelerated growth of squamous cells.",
+    "symptoms": ["A firm, red nodule", "A flat sore with a scaly crust", "A new sore or raised area on an old scar or ulcer", "A rough, scaly patch on lip"],
+    "remedies": ["Mohs surgery", "Excisional surgery", "Electrosurgery", "Radiation therapy"],
+    "precautions": ["Limit sun exposure", "Check skin for new or changing lesions", "Wear protective clothing and sunscreen"]
+  },
+  {
+    "name": "Tinea Versicolor",
+    "letter": "T",
+    "description": "A common fungal infection of the skin. The fungus interferes with the normal pigmentation of the skin, resulting in small, discolored patches.",
+    "symptoms": ["Patches of skin discoloration", "Itching (mild)", "Scaly texture of patches"],
+    "remedies": ["Antifungal creams or lotions", "Medicated cleansers (selenium sulfide)", "Oral antifungal pills"],
+    "precautions": ["Use antifungal soap periodically", "Avoid excessive heat or sweating", "Manage skin dampness"]
+  },
+  {
+    "name": "Vitiligo",
+    "letter": "V",
+    "description": "A disease that causes the loss of skin color in patches. The discolored areas usually get bigger with time.",
+    "symptoms": ["Patchy loss of skin color", "Premature whitening or graying of hair", "Loss of color in the tissues that line the inside of your mouth"],
+    "remedies": ["Sun protection", "Topical corticosteroids", "Calcineurin inhibitors", "Light therapy (phototherapy)", "Surgery"],
+    "precautions": ["Use high-SPF sunscreen", "Avoid skin injuries (Koebner phenomenon)", "Manage stress"]
+  },
+  {
+    "name": "Warts (Verruca)",
+    "letter": "W",
+    "description": "Small, grainy skin growths that are caused by the human papillomavirus (HPV).",
+    "symptoms": ["Small, fleshy, grainy bumps", "Rough to the touch", "Sprinkled with black pinpoints (clotted blood vessels)"],
+    "remedies": ["Salicylic acid", "Cryotherapy", "Cantharidin", "Laser treatment"],
+    "precautions": ["Wash hands regularly", "Don't pick at warts", "Wear footwear in public showers"]
+  },
+  {
+    "name": "Xerosis (Dry Skin)",
+    "letter": "X",
+    "description": "The medical term for abnormally dry skin, very common especially among older adults.",
+    "symptoms": ["Skin that feels tight", "Rough-looking skin", "Itching", "Slight to severe flaking, scaling or peeling"],
+    "remedies": ["Thick moisturizers", "Hydration", "Gentle, soap-free cleansers"],
+    "precautions": ["Avoid hot showers", "Apply moisturizer immediately after bathing", "Use a humidifier"]
+  }
+]

@@ -1,0 +1,201 @@
+<nav
+    class="navbar-modern relative z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <a href="/doctor/dashboard" class="flex items-center space-x-3 group">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/30 transition-all duration-300 transform group-hover:scale-105">
+                    <i class="fas fa-stethoscope text-white text-lg"></i>
+                </div>
+                <span
+                    class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-600">DermaAI</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-1">
+                <!-- Dashboard -->
+                <a href="/doctor/dashboard"
+                    class="px-4 py-2 text-gray-600 hover:text-emerald-600 font-medium rounded-lg hover:bg-emerald-50 transition-all duration-200">
+                    Dashboard
+                </a>
+
+                <!-- Patients Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="flex items-center px-4 py-2 text-gray-600 hover:text-emerald-600 font-medium rounded-lg hover:bg-emerald-50 transition-all duration-200 focus:outline-none">
+                        <span>Patients</span>
+                        <i
+                            class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform group-hover:translate-y-0 translate-y-2 transition-all duration-200 ease-out z-50">
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden p-2">
+                            <a href="/doctor/patients"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <div
+                                    class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-users text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Manage Patients</div>
+                                    <div class="text-xs text-gray-500">View and edit records</div>
+                                </div>
+                            </a>
+                            <a href="/doctor/analyses"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <div
+                                    class="w-8 h-8 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-microscope text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Review Analyses</div>
+                                    <div class="text-xs text-gray-500">Check patient scans</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="flex items-center px-4 py-2 text-gray-600 hover:text-emerald-600 font-medium rounded-lg hover:bg-emerald-50 transition-all duration-200 focus:outline-none">
+                        <span>Practice</span>
+                        <i
+                            class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform group-hover:translate-y-0 translate-y-2 transition-all duration-200 ease-out z-50">
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden p-2">
+                            <a href="/doctor/appointments"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <div
+                                    class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-calendar-check text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Appointments</div>
+                                    <div class="text-xs text-gray-500">Schedule & visits</div>
+                                </div>
+                            </a>
+                            <a href="/doctor/analytics"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <div
+                                    class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-chart-bar text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Analytics</div>
+                                    <div class="text-xs text-gray-500">Practice insights</div>
+                                </div>
+                            </a>
+                            <a href="/doctor/reports"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <div
+                                    class="w-8 h-8 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-file-medical text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Reports</div>
+                                    <div class="text-xs text-gray-500">Generate summaries</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Actions -->
+            <div class="flex items-center space-x-4">
+                <!-- Notifications -->
+                <div class="relative" id="notificationDropdown">
+                    <button id="notificationBtn" class="p-2 text-gray-600 hover:text-emerald-600 rounded-lg hover:bg-emerald-50 transition-all relative">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span id="notificationBadge" class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                    <div id="notificationMenu" class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden hidden z-50">
+                        <div class="p-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-bold text-gray-900">Notifications</h3>
+                            <button id="markAllRead" class="text-xs text-emerald-600 hover:underline">Mark all as read</button>
+                        </div>
+                        <div id="notificationList" class="max-h-96 overflow-y-auto">
+                            <div class="p-8 text-center text-gray-500 italic">No new notifications</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- User Profile Dropdown -->
+                <div class="relative group">
+                    <button class="flex items-center space-x-3 focus:outline-none">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-full flex items-center justify-center shadow-md ring-2 ring-white group-hover:ring-emerald-100 transition-all">
+                            <span id="userAvatar" class="text-white text-sm font-bold">D</span>
+                        </div>
+                        <div class="hidden lg:block text-left">
+                            <div
+                                class="text-sm font-semibold text-gray-900 group-hover:text-emerald-600 transition-colors">
+                                Dr. <span id="doctorName">Loading...</span></div>
+                            <div class="text-xs text-gray-500" id="userEmail">Loading...</div>
+                        </div>
+                        <i
+                            class="fas fa-chevron-down text-gray-400 text-xs group-hover:text-emerald-600 transition-colors"></i>
+                    </button>
+
+                    <div
+                        class="absolute right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform group-hover:translate-y-0 translate-y-2 transition-all duration-200 ease-out z-50">
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden p-2">
+                            <div class="px-4 py-3 border-b border-gray-100 lg:hidden">
+                                <div class="font-semibold text-gray-900" id="mobileDoctorName">Loading...</div>
+                                <div class="text-xs text-gray-500" id="mobileUserEmail">Loading...</div>
+                            </div>
+                            <a href="/doctor/profile"
+                                class="flex items-center px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">
+                                <i class="fas fa-user-cog w-5 text-center mr-3"></i>
+                                Profile Settings
+                            </a>
+                            <button id="logoutBtn"
+                                class="w-full flex items-center px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors text-left">
+                                <i class="fas fa-sign-out-alt w-5 text-center mr-3"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<script src="/static/notifications.js"></script>
+
+<!-- Mobile Menu (Hidden by default) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 pb-safe">
+    <div class="flex justify-around items-center h-16">
+        <a href="/doctor/dashboard" class="flex flex-col items-center justify-center w-full h-full text-emerald-600">
+            <i class="fas fa-home text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Home</span>
+        </a>
+        <a href="/doctor/patients"
+            class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-emerald-600">
+            <i class="fas fa-users text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Patients</span>
+        </a>
+        <a href="/doctor/analyses"
+            class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-emerald-600">
+            <div
+                class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center -mt-8 shadow-lg border-4 border-white">
+                <i class="fas fa-microscope text-white text-lg"></i>
+            </div>
+            <span class="text-[10px] font-medium mt-1">Review</span>
+        </a>
+        <a href="/doctor/appointments"
+            class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-emerald-600">
+            <i class="fas fa-calendar-check text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Appts</span>
+        </a>
+        <a href="/doctor/profile"
+            class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-emerald-600">
+            <i class="fas fa-user-md text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Profile</span>
+        </a>
+    </div>
+</div>

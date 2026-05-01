@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Predict • DermaScan AI | Smart Skin Disease Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/static/disease_data.js"></script>
+    <style>
+        :root {
+            --primary: #2a6bc9;
+            --primary-dark: #1d4e91;
+            --secondary: #f8f9fa;
+            --accent: #e63946;
+            --text: #333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 3rem 0;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            gap: 12px;
+        }
+
+        /* Status Message */
+        .status {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .status.info {
+            background-color: rgba(42, 107, 201, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        .status.success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-left: 4px solid #28a745;
+        }
+
+        .status.warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .status.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* Dropzone */
+        .dropzone {
+            border: 2px dashed #ced4da;
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .dropzone:hover, .dropzone.active {
+            border-color: var(--primary);
+            background-color: rgba(42, 107, 201, 0.03);
+        }
+
+        .dz-instructions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dz-icon {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .dz-text {
+            color: var(--text-light);
+        }
+
+        .dz-text strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: inherit;
+            transition: var(--transition);
+        }
+
+        .link:hover {
+            color: var(--primary-dark);
+        }
+
+        .muted {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Preview */
+        .preview {
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+        }
+
+        .preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(42, 107, 201, 0.3);
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(42, 107, 201, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(42, 107, 201, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-accent:hover {
+            background-color: #c1121f;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results */
+        .results {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .results h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .model-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .model-result {
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .model-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .prediction {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .grad-cam {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .grad-cam h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .grad-cam-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .grad-cam-item {
+            text-align: center;
+        }
+
+        .grad-cam-item img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .grad-cam-label {
+            margin-top: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Disease Information Styles */
+        .disease-info {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .disease-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .disease-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .disease-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .severity-mild {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .severity-moderate {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .severity-severe {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .emergency-alert {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .info-tabs {
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .tab-button:last-child {
+            border-right: none;
+        }
+
+        .tab-button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #e9ecef;
+            color: var(--text);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .symptoms-list, .remedies-list, .precautions-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .symptoms-list li, .remedies-list li, .precautions-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f3f4;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .symptoms-list li:last-child, .remedies-list li:last-child, .precautions-list li:last-child {
+            border-bottom: none;
+        }
+
+        .symptoms-list li::before {
+            content: "🔍";
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        .remedies-list li::before {
+            content: "💊";
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        .precautions-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        .when-to-see-doctor {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 1.5rem;
+        }
+
+        .when-to-see-doctor h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .when-to-see-doctor p {
+            color: var(--text);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(42, 107, 201, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .model-results {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Doctor Search CTA */
+        .doctor-search-cta {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(42, 107, 201, 0.15);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 15px rgba(42, 107, 201, 0.3);
+        }
+
+        .cta-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cta-text h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .cta-text p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+            padding: 15px 35px !important;
+            font-size: 1.1rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin: 0 !important;
+        }
+
+        @media (max-width: 768px) {
+            .cta-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .cta-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>DermaScan AI</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="#" class="active">Predict</a></li>
+                    <li><a href="index.html#models">Models</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="card">
+                <div class="page-header">
+                    <h1>Skin Analysis</h1>
+                    <p class="subtitle">Upload a skin image for AI-powered analysis</p>
+                </div>
+
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+
+                <div id="status" class="status info">
+                    <i class="fas fa-info-circle"></i> Ready to analyze. Upload a skin image to begin.
+                </div>
+
+                <div id="dropzone" class="dropzone" tabindex="0">
+                    <input id="file-input" type="file" accept="image/*" hidden />
+                    <div class="dz-instructions">
+                        <div class="dz-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="dz-text">
+                            <strong>Drop image here or click to browse</strong>
+                            <div class="muted">JPG, PNG, BMP, TIFF (Max 5MB)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions" style="text-align: center; margin-bottom: 1.5rem;">
+                    <button id="analyze-btn" class="btn btn-accent" disabled>
+                        <i class="fas fa-search"></i> Analyze Image
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div id="preview" class="preview">
+                    <img id="preview-img" alt="Image preview" />
+                </div>
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing image with AI model. This may take a few moments...</p>
+                </div>
+
+                <div id="results" class="results">
+                    <h2>Analysis Results</h2>
+                    
+                    <div class="model-results">
+                        <div class="model-result">
+                            <div class="model-name">CNN Model</div>
+                            <div class="prediction" id="cnn-prediction">-</div>
+                            <div class="confidence" id="cnn-confidence">Confidence: -</div>
+                        </div>
+                    </div>
+
+                    
+                    </div>
+
+                    <div class="disclaimer" style="margin-top: 2rem; padding: 1rem; background-color: #fff3cd; border-radius: var(--radius); border-left: 4px solid #ffc107;">
+                        <p><strong>Important:</strong> This analysis is for educational and research purposes only. It is not a medical diagnosis. Always consult with a qualified healthcare professional for medical advice.</p>
+                    </div>
+                </div>
+
+                <!-- Disease Information Section -->
+                <div id="disease-info" class="disease-info">
+                    <div class="disease-header">
+                        <h2 id="disease-title" class="disease-title">Disease Information</h2>
+                        <p id="disease-description" class="disease-description">Detailed information about the detected condition</p>
+                        <span id="severity-badge" class="severity-badge">Severity</span>
+                    </div>
+
+                    <div id="emergency-alert" class="emergency-alert" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>URGENT MEDICAL ATTENTION REQUIRED</strong>
+                        <p>Please consult a healthcare professional immediately.</p>
+                    </div>
+
+                    <div class="info-tabs">
+                        <button class="tab-button active" data-tab="symptoms">
+                            <i class="fas fa-search"></i> Symptoms
+                        </button>
+                        <button class="tab-button" data-tab="remedies">
+                            <i class="fas fa-pills"></i> Treatments
+                        </button>
+                        <button class="tab-button" data-tab="precautions">
+                            <i class="fas fa-shield-alt"></i> Precautions
+                        </button>
+                        <button class="tab-button" data-tab="consultation">
+                            <i class="fas fa-user-md"></i> Consultation
+                        </button>
+                    </div>
+
+                    <div id="symptoms-tab" class="tab-content active">
+                        <h3><i class="fas fa-search"></i> Common Symptoms</h3>
+                        <ul id="symptoms-list" class="symptoms-list">
+                            <!-- Symptoms will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div id="remedies-tab" class="tab-content">
+                        <h3><i class="fas fa-pills"></i> Treatment Options</h3>
+                        <ul id="remedies-list" class="remedies-list">
+                            <!-- Remedies will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div id="precautions-tab" class="tab-content">
+                        <h3><i class="fas fa-shield-alt"></i> Precautions & Prevention</h3>
+                        <ul id="precautions-list" class="precautions-list">
+                            <!-- Precautions will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div id="consultation-tab" class="tab-content">
+                        <h3><i class="fas fa-user-md"></i> Expert Consultation</h3>
+                        <!-- Enhanced Doctor Search CTA -->
+                        <div id="doctor-search-cta" class="doctor-search-cta" style="display: block;">
+                            <div class="cta-content">
+                                <div class="cta-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="cta-text">
+                                    <h3 id="cta-title">Talk to a Dermatologist</h3>
+                                    <p id="cta-message">Get a professional evaluation from our network of certified skin specialists.</p>
+                                </div>
+                                <a href="/patient/doctors" class="btn btn-primary cta-button">
+                                    <i class="fas fa-calendar-check"></i> Find a Doctor
+                                </a>
+                            </div>
+                        </div>
+                        <div class="consultation-details mt-6 text-gray-600 bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <p class="mb-2"><strong>Why consult a specialist?</strong></p>
+                            <ul class="list-disc ml-5 space-y-1">
+                                <li>Confirm AI analysis with clinical evidence</li>
+                                <li>Get a personalized treatment plan</li>
+                                <li>Access prescription-grade medications</li>
+                                <li>Regular follow-ups and professional monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>For research and education only. Not a medical device. © 2025 DermaScan AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const PREDICT_ENDPOINT = '/api/predict';
+
+        // DOM Elements
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const preview = document.getElementById('preview');
+        const previewImg = document.getElementById('preview-img');
+        const status = document.getElementById('status');
+        const results = document.getElementById('results');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const loading = document.getElementById('loading');
+        let selectedFile = null;
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            // File input click
+            dropzone.addEventListener('click', () => fileInput.click());
+            
+            // File input change
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop events
+            dropzone.addEventListener('dragover', handleDragOver);
+            dropzone.addEventListener('dragleave', handleDragLeave);
+            dropzone.addEventListener('drop', handleDrop);
+            
+            // Button events
+            analyzeBtn.addEventListener('click', analyzeImage);
+            resetBtn.addEventListener('click', resetForm);
+            
+            // Mobile menu
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                document.querySelector('nav ul').style.display = 
+                    document.querySelector('nav ul').style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add('active');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove('active');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove('active');
+            
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                handleFiles(files);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length) {
+                handleFiles(files);
+            }
+        }
+
+        function handleFiles(files) {
+            const file = files[0];
+            selectedFile = file;
+            
+            // Check if file is an image
+            if (!file.type.match('image.*')) {
+                updateStatus('Please upload an image file (JPG, PNG, BMP, TIFF).', 'error');
+                return;
+            }
+            
+            // Check file size (5MB limit)
+            if (file.size > 5 * 1024 * 1024) {
+                updateStatus('File size exceeds 5MB limit. Please choose a smaller image.', 'error');
+                return;
+            }
+            
+            // Preview image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                preview.style.display = 'block';
+                analyzeBtn.disabled = false;
+                resetBtn.disabled = false;
+                updateStatus('Image ready for analysis. Click "Analyze Image" to proceed.', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function analyzeImage() {
+            if (!selectedFile) {
+                updateStatus('Please select an image first.', 'warning');
+                return;
+            }
+            // Show loading state
+            loading.style.display = 'block';
+            analyzeBtn.disabled = true;
+            updateStatus('Analyzing image with AI model...', 'info');
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            fetch(PREDICT_ENDPOINT, { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = 'none';
+                    if (!data.ok) {
+                        document.getElementById('disease-info').style.display = 'none';
+                        updateStatus(data.error || 'Prediction failed.', 'error');
+                        return;
+                    }
+                    if (data.nonSkin) {
+                        results.style.display = 'none';
+                        document.getElementById('disease-info').style.display = 'none';
+                        updateStatus(data.message || 'The image does not appear to contain skin.', 'warning');
+                        return;
+                    }
+                    if (data.preview) {
+                        previewImg.src = 'data:image/png;base64,' + data.preview;
+                        preview.style.display = 'block';
+                    }
+                    // Reset placeholders
+                    document.getElementById('cnn-prediction').textContent = '-';
+                    document.getElementById('cnn-confidence').textContent = 'Confidence: -';
+                    // Map single CNN result
+                    const cnn = (data.results || []).find(r => r.model === 'CNN') || (data.results || [])[0];
+                    if (cnn && cnn.predictedClass) {
+                        const predEl = document.getElementById('cnn-prediction');
+                        const confEl = document.getElementById('cnn-confidence');
+                        if (predEl) predEl.textContent = cnn.predictedClass;
+                        if (confEl) confEl.textContent = 'Confidence: ' + Number(cnn.confidence).toFixed(2) + '%';
+                        
+                        // Display disease information only for valid predictions
+                        displayDiseaseInfo(cnn.predictedClass);
+                    } else {
+                        // Hide disease info if no valid prediction
+                        document.getElementById('disease-info').style.display = 'none';
+                    }
+                    results.style.display = 'block';
+                    updateStatus('Analysis complete. Results are shown below.', 'success');
+                    results.scrollIntoView({ behavior: 'smooth' });
+                })
+                .catch(() => {
+                    loading.style.display = 'none';
+                    document.getElementById('disease-info').style.display = 'none';
+                    updateStatus('Network error. Please try again.', 'error');
+                });
+        }
+
+        function resetForm() {
+            fileInput.value = '';
+            preview.style.display = 'none';
+            results.style.display = 'none';
+            document.getElementById('disease-info').style.display = 'none';
+            analyzeBtn.disabled = true;
+            resetBtn.disabled = true;
+            updateStatus('Ready to analyze. Upload a skin image to begin.', 'info');
+        }
+
+        function updateStatus(message, type) {
+            status.textContent = message;
+            status.className = 'status ' + type;
+            
+            // Add appropriate icon
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'warning') icon = 'exclamation-triangle';
+            if (type === 'error') icon = 'exclamation-circle';
+            
+            status.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+        }
+
+        // Disease Information Functions
+        function displayDiseaseInfo(diseaseName) {
+            const diseaseData = getDiseaseData(diseaseName);
+            if (!diseaseData) {
+                console.warn('No disease data found for:', diseaseName);
+                return;
+            }
+
+            // Update disease header
+            document.getElementById('disease-title').textContent = diseaseData.name;
+            document.getElementById('disease-description').textContent = diseaseData.description;
+            
+            // Update severity badge
+            const severityBadge = document.getElementById('severity-badge');
+            severityBadge.textContent = diseaseData.severity;
+            severityBadge.className = `severity-badge ${getSeverityClass(diseaseData.severity)}`;
+
+            // Show emergency alert if needed
+            const emergencyAlert = document.getElementById('emergency-alert');
+            if (diseaseData.emergency) {
+                emergencyAlert.style.display = 'block';
+            } else {
+                emergencyAlert.style.display = 'none';
+            }
+
+            // Populate symptoms
+            const symptomsList = document.getElementById('symptoms-list');
+            symptomsList.innerHTML = '';
+            diseaseData.symptoms.forEach(symptom => {
+                const li = document.createElement('li');
+                li.textContent = symptom;
+                symptomsList.appendChild(li);
+            });
+
+            // Populate remedies
+            const remediesList = document.getElementById('remedies-list');
+            remediesList.innerHTML = '';
+            diseaseData.remedies.forEach(remedy => {
+                const li = document.createElement('li');
+                li.textContent = remedy;
+                remediesList.appendChild(li);
+            });
+
+            // Populate precautions
+            const precautionsList = document.getElementById('precautions-list');
+            precautionsList.innerHTML = '';
+            diseaseData.precautions.forEach(precaution => {
+                const li = document.createElement('li');
+                li.textContent = precaution;
+                precautionsList.appendChild(li);
+            });
+
+            // Update when to see doctor
+            document.getElementById('when-to-see-doctor-text').textContent = diseaseData.whenToSeeDoctor;
+
+            // Show disease info section
+            document.getElementById('disease-info').style.display = 'block';
+
+            // Show Doctor Search CTA with customized message
+            const doctorCTA = document.getElementById('doctor-search-cta');
+            if (doctorCTA) {
+                const ctaMessage = document.getElementById('cta-message');
+                if (ctaMessage) {
+                    ctaMessage.textContent = `Get a professional clinical evaluation for ${diseaseData.name} from our certified specialists.`;
+                }
+            }
+        }
+
+        // Tab functionality
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    button.classList.add('active');
+                    document.getElementById(targetTab + '-tab').classList.add('active');
+                });
+            });
+        }
+
+        // Initialize tabs when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initTabs();
+        });
+
+        // For demonstration purposes - in a real implementation, this would call your API
+        function callPredictAPI(formData) {
+            return fetch(PREDICT_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                updateStatus('An error occurred during analysis. Please try again.', 'error');
+                throw error;
+            });
+        }
+    </script>
+</body>
+</html>

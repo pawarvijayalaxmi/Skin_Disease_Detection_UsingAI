@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Registration - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar-modern relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-stethoscope text-white text-lg"></i>
+          </div>
+          <span class="text-2xl font-bold text-gradient">DermaAI</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="/patient/login" class="btn-outline btn-sm">
+            <i class="fas fa-sign-in-alt mr-2"></i>
+            Login
+          </a>
+          <a href="/doctor/signup" class="btn-ghost btn-sm">
+            <i class="fas fa-user-md mr-2"></i>
+            Doctor Signup
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="relative z-10 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12 animate-fade-in">
+          <div
+            class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <i class="fas fa-user-plus text-white text-2xl"></i>
+          </div>
+          <h1 class="text-4xl font-bold text-gray-900 mb-4">Join DermaAI as a Patient</h1>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Create your account to access AI-powered skin analysis and connect with healthcare providers
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Registration Form -->
+          <div class="card-modern p-8 animate-slide-up">
+            <div class="mb-8">
+              <h2 class="text-2xl font-bold text-gray-900 mb-2">Create Your Account</h2>
+              <p class="text-gray-600">Fill in your information to get started</p>
+            </div>
+
+            <form id="signupForm" class="space-y-6">
+              <!-- Personal Information -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2 text-blue-600"></i>First Name
+                  </label>
+                  <input type="text" id="firstName" class="form-input-modern w-full" placeholder="Enter your first name"
+                    required>
+                  <div id="firstNameError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="lastName" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2 text-blue-600"></i>Last Name
+                  </label>
+                  <input type="text" id="lastName" class="form-input-modern w-full" placeholder="Enter your last name"
+                    required>
+                  <div id="lastNameError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300">
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                  <i class="fas fa-envelope mr-2 text-blue-600"></i>Email Address
+                </label>
+                <input type="email" id="email" class="form-input-modern w-full" placeholder="Enter your email address"
+                  required>
+                <div id="emailError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-lock mr-2 text-blue-600"></i>Password
+                  </label>
+                  <input type="password" id="password" class="form-input-modern w-full" placeholder="Create a password"
+                    required>
+                  <div id="passwordError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-lock mr-2 text-blue-600"></i>Confirm Password
+                  </label>
+                  <input type="password" id="confirmPassword" class="form-input-modern w-full"
+                    placeholder="Confirm your password" required>
+                  <div id="confirmPasswordError"
+                    class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+                </div>
+              </div>
+
+              <!-- Medical Information -->
+              <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Medical Information</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="dateOfBirth" class="block text-sm font-semibold text-gray-700 mb-2">
+                      <i class="fas fa-calendar mr-2 text-blue-600"></i>Date of Birth
+                    </label>
+                    <input type="date" id="dateOfBirth" class="form-input-modern w-full" required>
+                    <div id="dateOfBirthError"
+                      class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+                  </div>
+
+                  <div>
+                    <label for="gender" class="block text-sm font-semibold text-gray-700 mb-2">
+                      <i class="fas fa-venus-mars mr-2 text-blue-600"></i>Gender
+                    </label>
+                    <select id="gender" class="form-input-modern w-full" required>
+                      <option value="">Select gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                      <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                    <div id="genderError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300">
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="phoneNumber" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-phone mr-2 text-blue-600"></i>Phone Number
+                  </label>
+                  <input type="tel" id="phoneNumber" class="form-input-modern w-full"
+                    placeholder="Enter your phone number">
+                  <div id="phoneNumberError"
+                    class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+                </div>
+              </div>
+
+              <!-- Emergency Contact -->
+              <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Emergency Contact</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="emergencyContact" class="block text-sm font-semibold text-gray-700 mb-2">
+                      <i class="fas fa-user-friends mr-2 text-blue-600"></i>Emergency Contact Name
+                    </label>
+                    <input type="text" id="emergencyContact" class="form-input-modern w-full"
+                      placeholder="Emergency contact name">
+                    <div id="emergencyContactError"
+                      class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+                  </div>
+
+                  <div>
+                    <label for="emergencyPhone" class="block text-sm font-semibold text-gray-700 mb-2">
+                      <i class="fas fa-phone mr-2 text-blue-600"></i>Emergency Contact Phone
+                    </label>
+                    <input type="tel" id="emergencyPhone" class="form-input-modern w-full"
+                      placeholder="Emergency contact phone">
+                    <div id="emergencyPhoneError"
+                      class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terms and Conditions -->
+              <div class="border-t border-gray-200 pt-6">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" id="terms"
+                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 mt-1"
+                    required>
+                  <label for="terms" class="text-sm text-gray-600">
+                    I agree to the <a href="#"
+                      class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300">Terms of
+                      Service</a>
+                    and <a href="#"
+                      class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300">Privacy
+                      Policy</a>.
+                    I understand that this platform is for educational purposes and not a substitute for professional
+                    medical advice.
+                  </label>
+                </div>
+                <div id="termsError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+              </div>
+
+              <button type="submit" id="signupBtn" class="btn-primary w-full text-lg py-4">
+                <i class="fas fa-user-plus mr-2"></i>
+                Create Patient Account
+              </button>
+
+              <div id="loading"
+                class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+                <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                  <div class="loading-spinner mx-auto mb-4"></div>
+                  <p class="text-gray-600 text-center">Creating your account...</p>
+                </div>
+              </div>
+
+              <div id="successMessage"
+                class="hidden p-4 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl text-emerald-800">
+              </div>
+            </form>
+
+            <div class="mt-8 text-center">
+              <p class="text-gray-600">
+                Already have an account?
+                <a href="/patient/login"
+                  class="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-300">Sign in
+                  here</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Benefits Sidebar -->
+          <div class="space-y-8 animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="card-modern p-8">
+              <div class="mb-6">
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Why Join DermaAI?</h3>
+                <p class="text-gray-600">Experience the future of skin health</p>
+              </div>
+              <div class="space-y-6">
+                <div class="feature-card group">
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <i class="fas fa-brain text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-bold text-gray-900 mb-1">Instant AI Analysis</h4>
+                      <p class="text-gray-600">Get immediate skin disease detection results</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="feature-card group">
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <i class="fas fa-user-md text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-bold text-gray-900 mb-1">Expert Consultations</h4>
+                      <p class="text-gray-600">Connect with certified dermatologists</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="feature-card group">
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-bold text-gray-900 mb-1">Health Records</h4>
+                      <p class="text-gray-600">Track your skin health over time</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="feature-card group">
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <i class="fas fa-shield-alt text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-bold text-gray-900 mb-1">Secure & Private</h4>
+                      <p class="text-gray-600">HIPAA-compliant data protection</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-gradient p-8 text-center">
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Get Started Today</h3>
+            <p class="text-gray-600 mb-6">
+              Join thousands of patients who trust DermaAI for their skin health monitoring and care.
+            </p>
+            <div class="flex items-center justify-center gap-2 text-sm text-gray-600">
+              <i class="fas fa-star"></i>
+              <span>4.9/5 patient satisfaction</span>
+            </div>
+          </div>
+
+          <div class="card-modern p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-3">Need Help?</h3>
+            <p class="text-sm text-gray-600 mb-4">
+              Our support team is here to help you get started.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-sm">
+                <i class="fas fa-envelope text-blue-600"></i>
+                <span class="text-gray-700">support@dermaai.com</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <i class="fas fa-phone text-blue-600"></i>
+                <span class="text-gray-700">+91 8390228527</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/form-validation.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-auth.js"></script>
+</body>
+
+</html>

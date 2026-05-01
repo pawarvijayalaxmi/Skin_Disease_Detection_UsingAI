@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Login - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar-modern relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-stethoscope text-white text-lg"></i>
+          </div>
+          <span class="text-2xl font-bold text-gradient">DermaAI</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="/patient/signup" class="btn-outline btn-sm">
+            <i class="fas fa-user-plus mr-2"></i>
+            Sign Up
+          </a>
+          <a href="/doctor/login" class="btn-ghost btn-sm">
+            <i class="fas fa-user-md mr-2"></i>
+            Doctor Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="relative z-10 min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Side - Login Form -->
+        <div class="card-modern p-8 lg:p-12 animate-slide-up">
+          <div class="text-center mb-8">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <i class="fas fa-user text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+            <p class="text-gray-600">Sign in to your patient account</p>
+          </div>
+
+          <form id="loginForm" class="space-y-8" novalidate>
+            <div id="loginGeneralError" class="mt-4 text-lg text-red-600 transition-opacity duration-300 opacity-0">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-envelope mr-2 text-blue-600"></i>Email Address
+              </label>
+              <input type="email" id="email" class="form-input-modern w-full" placeholder="Enter your email" required>
+              <div id="emailError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+            </div>
+
+            <div>
+              <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                <i class="fas fa-lock mr-2 text-blue-600"></i>Password
+              </label>
+              <input type="password" id="password" class="form-input-modern w-full" placeholder="Enter your password"
+                required>
+              <div id="passwordError" class="mt-2 text-sm text-red-600 opacity-0 transition-opacity duration-300"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="flex items-center">
+                <input type="checkbox"
+                  class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                <span class="ml-2 text-sm text-gray-600">Remember me</span>
+              </label>
+              <a href="#"
+                class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300">Forgot
+                password?</a>
+            </div>
+
+            <button type="submit" id="loginBtn" class="btn-primary w-full text-lg py-4">
+              <i class="fas fa-sign-in-alt mr-2"></i>
+              Sign In
+            </button>
+
+            <div id="loading"
+              class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+              <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                <div class="loading-spinner mx-auto mb-4"></div>
+                <p class="text-gray-600 text-center">Signing you in...</p>
+              </div>
+            </div>
+
+            <div id="successMessage"
+              class="hidden p-4 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl text-emerald-800">
+            </div>
+          </form>
+
+          <div class="mt-8 text-center">
+            <p class="text-gray-600">
+              Don't have an account?
+              <a href="/patient/signup"
+                class="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-300">Sign up here</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Side - Features -->
+        <div class="space-y-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Patient Benefits</h2>
+            <p class="text-xl text-gray-600">
+              Access advanced AI-powered skin analysis and connect with healthcare providers
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="feature-card group">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <i class="fas fa-brain text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">AI-Powered Analysis</h3>
+                  <p class="text-gray-600">Get instant, accurate skin disease detection using advanced machine learning
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-card group">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-14 h-14 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <i class="fas fa-chart-line text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">Detailed Reports</h3>
+                  <p class="text-gray-600">Receive comprehensive analysis reports with confidence scores and
+                    recommendations</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-card group">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <i class="fas fa-user-md text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">Expert Consultations</h3>
+                  <p class="text-gray-600">Connect with certified dermatologists for professional medical advice</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-card group">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <i class="fas fa-shield-alt text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">Secure & Private</h3>
+                  <p class="text-gray-600">Your health data is protected with HIPAA-compliant security measures</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-gradient p-8 text-center">
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Ready to get started?</h3>
+            <p class="text-gray-600 mb-6">Join thousands of patients who trust DermaAI for their skin health</p>
+            <a href="/patient/signup" class="btn-secondary">
+              <i class="fas fa-user-plus mr-2"></i>
+              Create Account
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/form-validation.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/patient-auth.js"></script>
+</body>
+
+</html>

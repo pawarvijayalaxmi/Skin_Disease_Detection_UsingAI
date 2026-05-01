@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skin Disease Detection</title>
+    <link rel="stylesheet" href="/static/tailwind-modern.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/override-styles.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+              'display': ['Poppins', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s ease-out',
+              'slide-up': 'slideUp 0.6s ease-out',
+              'scale-in': 'scaleIn 0.4s ease-out',
+              'bounce-in': 'bounceIn 0.6s ease-out',
+              'float': 'float 3s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Skin Disease Detection</h1>
+      <p class="subtitle">Modern web UI • Upload an image to analyze</p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div id="status" class="status info">Ready. Upload a skin image to begin.</div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div class="dz-instructions">
+            <div class="dz-icon">📁</div>
+            <div class="dz-text">
+              <strong>Drop image here</strong> or <button id="browse" type="button" class="link">browse</button>
+              <div class="muted">JPG, PNG, BMP, TIFF</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="preview" class="preview" hidden>
+          <img id="preview-img" alt="preview" />
+        </div>
+
+        <div id="results" class="results" hidden></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">Made for research and education. Not a medical device.</footer>
+
+    <script src="/static/script.js"></script>
+  </body>
+  </html>
+
+

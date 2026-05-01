@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analytics - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Practice <span class="text-gradient">Analytics</span></h1>
+      <p class="text-xl text-gray-600">Track your practice performance and insights</p>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="stat-card animate-slide-up">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-users text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="totalPatients">0</div>
+          <div class="text-gray-600 font-medium">Total Patients</div>
+          <div class="text-sm text-emerald-600 mt-2">+12% this month</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.1s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-calendar-check text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="totalAppointments">0</div>
+          <div class="text-gray-600 font-medium">Total Appointments</div>
+          <div class="text-sm text-emerald-600 mt-2">+8% this month</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-microscope text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="totalAnalyses">0</div>
+          <div class="text-gray-600 font-medium">Analyses Reviewed</div>
+          <div class="text-sm text-emerald-600 mt-2">+15% this month</div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-up" style="animation-delay: 0.3s;">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <i class="fas fa-star text-white text-xl"></i>
+          </div>
+          <div class="stat-number mb-2" id="avgRating">0.0</div>
+          <div class="text-gray-600 font-medium">Average Rating</div>
+          <div class="text-sm text-emerald-600 mt-2">Maintained</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts and Data -->
+    <div class="grid lg:grid-cols-3 gap-8 mb-8">
+      <!-- Monthly Overview -->
+      <div class="lg:col-span-2 card-modern p-8 animate-slide-up">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            <i class="fas fa-chart-line mr-3 text-emerald-600"></i>
+            Monthly Overview
+          </h2>
+          <p class="text-gray-600">Track your practice growth over time</p>
+        </div>
+        <div id="monthlyOverviewChart" class="h-64 flex items-center justify-center bg-gray-50 rounded-xl">
+          <p class="text-gray-500">Chart visualization would go here</p>
+        </div>
+      </div>
+
+      <!-- Patient Acquisition -->
+      <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="mb-6">
+          <h3 class="text-lg font-bold text-gray-900">Patient Acquisition</h3>
+          <p class="text-gray-600 text-sm">Last 6 months</p>
+        </div>
+        <div id="patientAcquisition" class="space-y-4">
+          <!-- Patient acquisition data will be populated here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Analytics -->
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Condition Distribution -->
+      <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.3s;">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            <i class="fas fa-chart-pie mr-3 text-emerald-600"></i>
+            Condition Distribution
+          </h2>
+          <p class="text-gray-600">Most common skin conditions</p>
+        </div>
+        <div id="conditionDistribution" class="space-y-4">
+          <!-- Condition distribution data will be populated here -->
+        </div>
+      </div>
+
+      <!-- Appointment Types -->
+      <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.4s;">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            <i class="fas fa-chart-bar mr-3 text-emerald-600"></i>
+            Appointment Types
+          </h2>
+          <p class="text-gray-600">Breakdown by consultation type</p>
+        </div>
+        <div id="appointmentTypes" class="space-y-4">
+          <!-- Appointment types data will be populated here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Period Selector -->
+    <div class="card-modern p-6 mt-8 animate-slide-up" style="animation-delay: 0.5s;">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <h3 class="text-lg font-bold text-gray-900">View Analytics</h3>
+        <div class="flex gap-4">
+          <button id="todayBtn" class="btn-outline btn-sm">Today</button>
+          <button id="weekBtn" class="btn-outline btn-sm">This Week</button>
+          <button id="monthBtn" class="btn-primary btn-sm">This Month</button>
+          <button id="yearBtn" class="btn-outline btn-sm">This Year</button>
+          <button id="exportBtn" class="btn-outline btn-sm">
+            <i class="fas fa-download mr-2"></i>
+            Export
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-analytics.js"></script>
+</body>
+
+</html>

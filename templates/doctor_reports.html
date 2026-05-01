@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Generated <span class="text-gradient">Reports</span></h1>
+      <p class="text-xl text-gray-600">View and manage your practice reports</p>
+    </div>
+
+    <!-- Report Generation -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Generate New Report</h3>
+          <p class="text-gray-600 text-sm">Create comprehensive reports for your practice</p>
+        </div>
+        <button id="generateReportBtn" class="btn-primary">
+          <i class="fas fa-file-alt mr-2"></i>
+          Generate Report
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Reports List -->
+      <div class="lg:col-span-2">
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-folder mr-3 text-emerald-600"></i>
+              My Reports
+            </h2>
+            <p class="text-gray-600">Browse your generated reports</p>
+          </div>
+
+          <div id="reportsList" class="space-y-4">
+            <!-- Reports will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Report Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Report Stats</h3>
+            <p class="text-gray-600 text-sm">Overview</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Total Reports</span>
+              <span class="font-bold text-gray-900" id="totalReports">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">This Month</span>
+              <span class="font-bold text-blue-600" id="monthReports">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Last Generated</span>
+              <span class="font-bold text-gray-900" id="lastReport">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Quick Actions</h3>
+            <p class="text-gray-600 text-sm">Manage reports</p>
+          </div>
+          <div class="space-y-3">
+            <button id="exportAllBtn" class="btn-outline w-full">
+              <i class="fas fa-download mr-2"></i>
+              Export All
+            </button>
+            <button id="scheduleBtn" class="btn-outline w-full">
+              <i class="fas fa-clock mr-2"></i>
+              Schedule Reports
+            </button>
+            <button id="settingsBtn" class="btn-outline w-full">
+              <i class="fas fa-cog mr-2"></i>
+              Report Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Recent Activity</h3>
+            <p class="text-gray-600 text-sm">Latest actions</p>
+          </div>
+          <div id="recentActivity" class="space-y-3">
+            <!-- Recent activity will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-reports.js"></script>
+</body>
+
+</html>

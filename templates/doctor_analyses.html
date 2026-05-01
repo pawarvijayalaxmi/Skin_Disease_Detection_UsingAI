@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skin Analyses - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Skin <span class="text-gradient">Analyses</span></h1>
+      <p class="text-xl text-gray-600">Review and manage patient skin analyses</p>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card-modern p-6 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <input type="text" id="searchAnalyses" class="form-input-modern w-full"
+            placeholder="Search by patient name, analysis ID, or condition...">
+        </div>
+        <div class="flex gap-4">
+          <select id="statusFilter" class="form-input-modern">
+            <option value="">All Status</option>
+            <option value="pending">Pending Review</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="completed">Completed</option>
+            <option value="urgent">Urgent</option>
+          </select>
+          <select id="dateFilter" class="form-input-modern">
+            <option value="">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+          <button id="searchBtn" class="btn-primary">
+            <i class="fas fa-search mr-2"></i>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-8">
+      <!-- Analyses List -->
+      <div class="lg:col-span-3">
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-microscope mr-3 text-emerald-600"></i>
+              Recent Analyses
+            </h2>
+            <p class="text-gray-600">Review patient skin analysis submissions</p>
+          </div>
+
+          <div id="analysesList" class="space-y-4">
+            <!-- Analysis cards will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Quick Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Quick Stats</h3>
+            <p class="text-gray-600 text-sm">Analysis overview</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Pending Review</span>
+              <span class="font-bold text-orange-600" id="pendingReviews">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Today</span>
+              <span class="font-bold text-blue-600" id="todayCount">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">This Week</span>
+              <span class="font-bold text-purple-600" id="weekCount">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Urgent Cases</span>
+              <span class="font-bold text-red-600" id="urgentCases">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Quick Actions</h3>
+            <p class="text-gray-600 text-sm">Common tasks</p>
+          </div>
+          <div class="space-y-3">
+            <button id="exportAnalysesBtn" class="btn-outline w-full">
+              <i class="fas fa-download mr-2"></i>
+              Export Data
+            </button>
+            <button id="generateReportBtn" class="btn-outline w-full">
+              <i class="fas fa-file-alt mr-2"></i>
+              Generate Report
+            </button>
+            <button id="settingsBtn" class="btn-outline w-full">
+              <i class="fas fa-cog mr-2"></i>
+              Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Priority Queue -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Priority Queue</h3>
+            <p class="text-gray-600 text-sm">High priority items</p>
+          </div>
+          <div id="priorityQueue" class="space-y-3">
+            <!-- Priority items will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analysis Review Modal -->
+  <div id="analysisModal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 class="text-xl font-bold text-gray-900">Review Analysis</h3>
+        <button id="closeAnalysisModal"
+          class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-200">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+      <div id="analysisReview" class="p-6">
+        <!-- Analysis review content will be populated here -->
+      </div>
+      <div class="flex items-center justify-end space-x-4 p-6 border-t border-gray-200">
+        <button id="requestRevisionBtn" class="btn-outline">
+          <i class="fas fa-undo mr-2"></i>
+          Request Revision
+        </button>
+        <button id="scheduleFollowupBtn" class="btn-secondary">
+          <i class="fas fa-calendar mr-2"></i>
+          Schedule Follow-up
+        </button>
+        <button id="approveAnalysisBtn" class="btn-primary">
+          <i class="fas fa-check mr-2"></i>
+          Approve Analysis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600 text-center">Loading analyses...</p>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-analyses.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; color: #333; line-height: 1.6; background: #fafafa; }
+
+/* Navbar */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky; top: 0; z-index: 1000;
+}
+.navbar .logo { font-size: 1.4rem; font-weight: bold; color: #0a66c2; }
+.navbar .logo span { color: #ff3b3f; }
+.navbar .nav-links { list-style: none; display: flex; gap: 1.2rem; }
+.navbar .nav-links li a { text-decoration: none; color: #333; transition: 0.3s; }
+.navbar .nav-links li a:hover { color: #0a66c2; }
+
+/* Hero */
+.hero {
+  text-align: center; padding: 6rem 2rem; background: linear-gradient(135deg,#0a66c2,#005fa3);
+  color: #fff;
+}
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { max-width: 600px; margin: 0 auto 2rem; }
+.hero-buttons { display: flex; justify-content: center; gap: 1rem; }
+
+/* Sections */
+.section { padding: 4rem 2rem; }
+.section h2 { text-align: center; margin-bottom: 1.5rem; font-size: 2rem; color: #0a66c2; }
+.container { max-width: 1100px; margin: auto; }
+
+/* Features grid */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.5rem; }
+.feature-card {
+  background: #fff; padding: 2rem; border-radius: 10px; text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.3s;
+}
+.feature-card:hover { transform: translateY(-5px); }
+.feature-card i { font-size: 2rem; color: #0a66c2; margin-bottom: 1rem; }
+
+/* Demo */
+.demo { text-align: center; }
+.demo .btn.large { padding: 1rem 2rem; font-size: 1.2rem; }
+
+/* Showcase */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+.showcase-card img { width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+/* FAQ */
+.faq .faq-item { margin-bottom: 1rem; }
+.faq h3 { color: #333; margin-bottom: 0.4rem; }
+
+/* Footer */
+.app-footer { background: #222; color: #ddd; padding: 2rem 1rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 2rem; }
+.footer-note { text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #aaa; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 0.6rem 1.2rem; border-radius: 6px;
+  text-decoration: none; font-weight: 600; transition: 0.3s;
+}
+.btn.primary { background: #0a66c2; color: #fff; }
+.btn.primary:hover { background: #004c8c; }
+.btn.secondary { background: #eee; color: #333; }
+.btn.secondary:hover { background: #ddd; }

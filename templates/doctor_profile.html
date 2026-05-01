@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile - DermaAI</title>
+  <link rel="stylesheet" href="/static/tailwind-modern.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/override-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.4s ease-out',
+            'bounce-in': 'bounceIn 0.6s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen">
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  {% include 'doctor_navbar.html' %}
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-slide-up">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">My Profile</h1>
+      <p class="text-xl text-gray-600">Manage your professional information and settings</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Profile Information -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Professional Information -->
+        <div class="card-modern p-8 animate-slide-up">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-user-md mr-3 text-emerald-600"></i>
+              Professional Information
+            </h2>
+            <p class="text-gray-600">Your professional details</p>
+          </div>
+
+          <form id="professionalInfoForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                <input type="text" id="firstName" class="form-input-modern w-full" placeholder="Enter first name"
+                  required>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                <input type="text" id="lastName" class="form-input-modern w-full" placeholder="Enter last name"
+                  required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Medical License</label>
+              <input type="text" id="medicalLicense" class="form-input-modern w-full"
+                placeholder="Enter medical license number">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Specialty</label>
+              <input type="text" id="specialty" class="form-input-modern w-full"
+                placeholder="e.g., Dermatology, Pediatrics">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Years of Experience</label>
+              <input type="number" id="yearsExperience" class="form-input-modern w-full" placeholder="Years">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
+              <textarea id="bio" class="form-input-modern w-full h-24"
+                placeholder="Tell patients about yourself"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-address-book mr-3 text-emerald-600"></i>
+              Contact Information
+            </h2>
+            <p class="text-gray-600">Your contact details</p>
+          </div>
+
+          <form id="contactInfoForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+              <input type="email" id="email" class="form-input-modern w-full" placeholder="your.email@example.com">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+                <input type="tel" id="phone" class="form-input-modern w-full" placeholder="+91 83902 28527">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Emergency Contact</label>
+                <input type="tel" id="emergencyContact" class="form-input-modern w-full" placeholder="+91 83902 28527">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Office Address</label>
+              <textarea id="officeAddress" class="form-input-modern w-full h-20"
+                placeholder="Enter office address"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Practice Settings -->
+        <div class="card-modern p-8 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <i class="fas fa-cog mr-3 text-emerald-600"></i>
+              Practice Settings
+            </h2>
+            <p class="text-gray-600">Configure your practice preferences</p>
+          </div>
+
+          <form id="practiceSettingsForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Consultation Fee</label>
+              <input type="number" id="consultationFee" class="form-input-modern w-full" placeholder="$0.00">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Available Days</label>
+              <div class="grid grid-cols-7 gap-2">
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="monday">
+                  <span class="text-sm">Mon</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="tuesday">
+                  <span class="text-sm">Tue</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="wednesday">
+                  <span class="text-sm">Wed</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="thursday">
+                  <span class="text-sm">Thu</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="friday">
+                  <span class="text-sm">Fri</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="saturday">
+                  <span class="text-sm">Sat</span>
+                </label>
+                <label
+                  class="flex items-center justify-center p-2 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200">
+                  <input type="checkbox" class="hidden" value="sunday">
+                  <span class="text-sm">Sun</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Working Hours</label>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs text-gray-600 mb-1">Start Time</label>
+                  <input type="time" id="startTime" class="form-input-modern w-full">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-600 mb-1">End Time</label>
+                  <input type="time" id="endTime" class="form-input-modern w-full">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-save mr-2"></i>
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-8">
+        <!-- Profile Picture -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.3s;">
+          <div class="text-center">
+            <div
+              class="w-32 h-32 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <span id="profileAvatar" class="text-white font-bold text-4xl">DS</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2" id="profileName">Dr. Smith</h3>
+            <p class="text-gray-600" id="profileSpecialty">Dermatologist</p>
+            <button id="changePhotoBtn" class="btn-outline btn-sm mt-4">
+              <i class="fas fa-camera mr-2"></i>
+              Change Photo
+            </button>
+          </div>
+        </div>
+
+        <!-- Practice Stats -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Practice Stats</h3>
+            <p class="text-gray-600 text-sm">Your performance</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Total Patients</span>
+              <span class="font-bold text-gray-900">125</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Appointments</span>
+              <span class="font-bold text-gray-900">342</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Rating</span>
+              <span class="font-bold text-emerald-600">4.8 ⭐</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-600">Member Since</span>
+              <span class="font-bold text-gray-900">Jan 2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="card-modern p-6 animate-slide-up" style="animation-delay: 0.5s;">
+          <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Security</h3>
+            <p class="text-gray-600 text-sm">Account security</p>
+          </div>
+          <div class="space-y-3">
+            <button id="changePasswordBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-lock mr-3"></i>
+              Change Password
+            </button>
+            <button id="twoFactorBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-shield-alt mr-3"></i>
+              Two-Factor Auth
+            </button>
+            <button id="privacyBtn" class="btn-outline w-full justify-start text-left">
+              <i class="fas fa-user-shield mr-3"></i>
+              Privacy Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/firebase-config.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/doctor-profile.js"></script>
+</body>
+
+</html>
